@@ -34,3 +34,11 @@ dmesg > "$OUT/logs/dmesg.txt" 2>&1 || true
 ls -la "$OUT/acpi" > "$OUT/acpi/INDEX.txt" 2>&1 || true
 
 echo "完成。请将 $OUT 整体拷回 Mac 并放入本仓 evidence/ 目录。"
+
+# 6. 可选：把输出目录挂成 HTTP 服务，供 M1 Max 远程拉取（省去 U 盘带回）
+# 用法: sudo bash collect-evidence.sh <输出目录> --serve
+if [ "${2:-}" = "--serve" ] || [ "${1:-}" = "--serve" ]; then
+  echo "[i] 启动 http.server 于 $OUT:8000 —— 在 M1 Max 上执行:"
+  echo "    curl -O http://<SV1-IP>:8000/<文件名>   或整目录拷贝"
+  cd "$OUT" && python3 -m http.server 8000
+fi
