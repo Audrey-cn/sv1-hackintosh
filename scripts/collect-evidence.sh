@@ -9,10 +9,15 @@ echo "取证输出目录: $OUT"
 
 # 1. ACPI 全表（Phase 1 SSDT 攻坚的原料）
 if command -v acpidump >/dev/null 2>&1; then
-  acpidump -b -o "$OUT/acpi/" || echo "[!] acpidump 失败，试 acpidump > acpi.txt"
+  acpidump -b -o "$OUT/acpi/" || echo "[!] acpidump 失败，退回 /sys 直拷"
   ( cd "$OUT/acpi" && for f in *.dat; do iasl -d "$f"; done ) 2>/dev/null || true
+elif [ -d /sys/firmware/acpi/tables ]; then
+  # 无 acpidump 也可取：Linux 直接暴露 ACPI 表，纯拷贝（Live 无网时的保底路径）
+  cp -r /sys/firmware/acpi/tables "$OUT/acpi/tables" 2>/dev/null || true
+  cp -r /sys/firmware/acpi/tables/dynamic "$OUT/acpi/tables-dynamic" 2>/dev/null || true
+  echo "[i] 未装 acpidump，已从 /sys/firmware/acpi/tables 直拷原始表"
 else
-  echo "[!] Live 系统无 acpidump，请安装 acpica-tools 或换镜像"
+  echo "[!] 无法获取 ACPI 表，请换 Ubuntu Live 或安装 acpica-tools"
 fi
 
 # 2. 硬件清点
