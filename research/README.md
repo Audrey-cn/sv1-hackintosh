@@ -9,5 +9,6 @@
 | R5 | 机型 fork 参照系补全（X1Carbon-G11 / RaptorLakeP / XPS13Plus 的补丁结构与提交节奏） | 中 | 部分 | research/参照系-机型fork.md |
 | R6 | 松下 Let's note EC 已知文档/社区逆向（日文圈有没有人整理过 EC 查询表） | 中 | 待启动 | 短报告 |
 | R7 | macOS 27-on-x86 动向：NullMoth Liberator（v3-kit "macOS 27 package"）、Stela 引导器（arm→x86）真伪与成熟度 | 中 | 待启动 | 一页结论（若成立则重估"天花板 macOS 26"） |
+| R8 | OpCore-Simplify 对 Tiger Lake + WhateverXe 的支持度实测（规则库含否 WEX/TGL；输出的显卡层是什么） | 高 | 待启动（机器到手后） | 结论进 research/工具生态.md |
 
 规则：每项调研产出一页结论 + 来源清单；结论标证据分级（实测/上游文档/社区口述）。
