@@ -1,0 +1,8 @@
+# 固件与大文件不入 git
+evidence/**/*.rom
+evidence/**/*.bin
+evidence/**/*.fd
+evidence/**/*.img
+efi/**/*.efi
+efi/**/*.aml
+.DS_Store
