@@ -1,0 +1,33 @@
+装好 macOS 之后：开 SSH / 屏幕共享（在 SV1 上做）
+==================================================
+
+一、准备（在 SV1 上）
+把 U 盘 SV1EV 插入 SV1，把这几个文件拷到"文稿"或桌面同一目录：
+  · sv1-postinstall-ssh.sh
+  · sv1-netcheck.sh
+  · id_ed25519_sv1.pub
+（U 盘是 FAT32，不保留可执行权限，所以不能用双击，必须用 bash 运行）
+
+二、一条命令搞定 SSH + 屏幕共享 + 免密登录
+打开"终端"，进入上面那个目录，执行：
+  bash sv1-postinstall-ssh.sh
+中途会要求管理员密码。看到"完成"即成功。
+
+三、从 Mac 连它
+在 Mac 的终端里：
+  bash connect-sv1.sh 你的macOS用户名
+默认连 sv1.local（主机名已设成 sv1，同网段不用记 IP），密钥已装好，免密。
+
+四、屏幕共享（需要看图形界面时）
+Mac 上：Finder → 前往 → 连接服务器 → 输入 vnc://sv1.local
+
+五、随时自检网络
+  bash sv1-netcheck.sh
+
+六、如果脚本提示需要手动
+系统设置 → 通用 → 共享 → 打开"远程登录"和"屏幕共享"。
+
+备注
+- 主机名 sv1、LocalHostName 已同设，Bonjour 生效后有 sv1.local。
+- 桌面机已禁睡眠（pmset sleep 0），因为睡眠还没打通。
+- SSH 密钥在 Mac 的 ~/.ssh/id_ed25519_sv1，私钥不要拷到任何 U 盘。
