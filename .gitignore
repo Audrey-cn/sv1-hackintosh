@@ -6,3 +6,4 @@ evidence/**/*.img
 efi/**/*.efi
 efi/**/*.aml
 .DS_Store
+build/
