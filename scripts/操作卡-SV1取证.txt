@@ -1,0 +1,46 @@
+SV1 取证操作卡（2026-11-18）
+=====================================
+目标：收齐 ACPI 表 + 硬件信息，带回 M1 Max。全程不装系统、不写硬盘。
+
+【第一步】连 WiFi
+1. 进 Ubuntu 桌面后，右上角网络图标 → 选你家 WiFi → 输密码
+2. 打开 Firefox 随便开个网页，能打开就说明通了
+3. （可选）终端里跑：ping -c3 192.168.1.13   ← 这是 M1 Max 的地址，通了最好
+
+【第二步】跑取证脚本
+本 U 盘根目录里有 collect-evidence.sh。做法二选一：
+A. 图形界面：打开文件管理器 → 进入 U 盘 → 把 collect-evidence.sh 复制到"主目录"
+   → 在桌面空白处右键"在终端中打开" → 然后粘贴这一行：
+      sudo bash collect-evidence.sh --serve
+B. 直接在终端里（如果会找路径）：
+      sudo bash "/media/ubuntu/UBUNTU 26_0/collect-evidence.sh" --serve
+
+脚本跑完会打印两样东西：
+  · 本机 IP（形如 192.168.1.xx）——把这个 IP 告诉 Mac 那边
+  · "启动 http.server 于 ..."——说明正在等我拉数据，别关这个窗口
+
+【第三步】如果脚本跑不起来（少见），手敲以下 6 行（整段复制粘贴）：
+mkdir -p ~/ev/acpi && cd ~/ev
+sudo cp -r /sys/firmware/acpi/tables/* acpi/ 2>/dev/null
+lspci -nn > lspci.txt
+lsusb > usb.txt
+sudo dmidecode > dmi.txt
+sudo dmidecode -t memory > mem.txt
+然后执行 ip -4 addr | grep inet ，把 IP 告诉 Mac 那边。
+
+【第四步】数据带回（三选一，优先 A）
+A. WiFi 通了：脚本已在 8000 端口挂着服务，Mac 那边直接拉，你只要报 IP。
+B. 没网：插一块 FAT32/exFAT U 盘，把整个 ~/ev 目录（或脚本生成的
+   evidence-时间戳 目录）拷进去。
+C. 没有第二块 U 盘：写进这块 macOS 安装盘的 EFI 分区（FAT32，209MB）：
+      lsblk                      # 找 209M 的那个分区，记作 /dev/sdX1
+      sudo mkdir -p /mnt/efi
+      sudo mount /dev/sdX1 /mnt/efi
+      sudo cp -r ~/ev /mnt/efi/EVIDENCE      # 或 evidence-时间戳
+      sudo umount /mnt/efi
+   然后把这块安装盘插回 Mac。
+
+【顺手】如果进了 BIOS：把 Advanced/CPU 相关的页面拍照（CFG Lock、DVMT、
+Secure Boot、版本号），发给 Mac 那边。
+
+注意：不要点"Install Ubuntu"，不要动硬盘分区，不要关机前拔 U 盘。
