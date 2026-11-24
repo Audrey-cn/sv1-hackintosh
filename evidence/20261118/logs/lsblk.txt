@@ -1,0 +1,27 @@
+NAME          SIZE TYPE MODEL
+loop0         3.2G loop 
+loop1       562.7M loop 
+loop2       756.4M loop 
+loop3        66.8M loop 
+loop4          20M loop 
+loop5       260.3M loop 
+loop6        16.5M loop 
+loop7       614.5M loop 
+loop8           4K loop 
+loop9        91.7M loop 
+loop10        402M loop 
+loop11       11.8M loop 
+loop12       18.8M loop 
+loop13        1.5M loop 
+loop14      111.4M loop 
+loop15      221.1M loop 
+loop16        828K loop 
+loop17       50.1M loop 
+sda          28.8G disk DataTraveler 3.0
+└─sda1       28.8G part 
+sdb          57.6G disk DataTraveler 3.0
+└─sdb1       57.6G part 
+nvme0n1     465.8G disk Lexar 500GB SSD
+├─nvme0n1p1   300M part 
+├─nvme0n1p2    16M part 
+└─nvme0n1p3 465.5G part 

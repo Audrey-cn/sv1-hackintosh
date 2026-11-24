@@ -1,0 +1,6 @@
+total 128
+drwxr-xr-x  4 ubuntu ubuntu 32768 Nov 24 15:26 .
+drwxr-xr-x  4 ubuntu ubuntu 32768 Nov 24 15:26 ..
+-rw-r--r--  1 ubuntu ubuntu     0 Nov 24 15:26 INDEX.txt
+drwxr-xr-x  4 ubuntu ubuntu 32768 Nov 24 15:26 tables
+drwxr-xr-x  2 ubuntu ubuntu 32768 Nov 24 15:26 tables-dynamic
