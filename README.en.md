@@ -7,10 +7,10 @@ Tiger Lake integrated graphics, plus a **reusable toolkit**:
 
 - Stack: OpenCore + Lilu + **WhateverXe** (reviving Apple's dormant `AppleIntelTGLCompat` driver stack);
 - System: macOS Tahoe **26.7.3** (25G342) + OpenCore 1.0.8 + Lilu 1.7.2 + WhateverXe 0.8.5 + WhateverXe-Graphics 0.4.5;
-- Results: Type-C 60 Hz Metal 2 desktop, native Wi-Fi / Bluetooth / audio, 16-second fast boot,
-  Display Sleep steady state + a real-hardware Phase 1 S3 verdict — and upstream patches and
-  hardware dossiers for [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe)
-  (see [`docs/upstream/`](docs/upstream/)).
+- Results: **Dual-port Type-C + onboard native HDMI `1920×1200@59Hz` pure RGB 4:4:4 Metal 2**, native Wi-Fi / Bluetooth / audio,
+  16 s (Type-C) / 25.2 s (HDMI) auto-lit fast boot, Display Sleep steady state + real-hardware Phase 1 S3 verdict —
+  and upstream patches & hardware dossiers submitted to [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe)
+  ([#217](https://github.com/b00t0x/WhateverXe/issues/217) / [#218](https://github.com/b00t0x/WhateverXe/issues/218) / [#219](https://github.com/b00t0x/WhateverXe/issues/219)).
 
 > Chinese version: [README.md](README.md)
 
@@ -28,7 +28,7 @@ Tiger Lake integrated graphics, plus a **reusable toolkit**:
 | Storage | Lexar 500 GB NVMe | ✅ TRIM enabled (NVMeFix conflicts with this drive — disabled) |
 | Boot | OpenCore + OpenCanopy **GoldenGate** theme | ✅ **16 s fast boot**: DDI0 AUX fast-fail patch removes 630 phantom internal-panel probes per boot (saves 15–20 s, 38 s → 16 s) |
 | Power | Display Sleep steady state | ✅ 100% instant screen-on wake, zero crashes, stays online; **Phase 1 hardware S3 verdict**: firmware is S0ix-only (`FACP` Bit 21=1, no `_S3` in DSDT); injected SSDT-S3 reaches real S3 but wake fails with `Sleep Wake failure in EFI 0x1f` — firmware/EC cannot do reliable S3 |
-| Onboard HDMI | DDI5 / TC3 (VBT `0x60d2`) | 🚧 Hardware dossier filed upstream ([issue-03](docs/upstream/issue-03-sv1-ddi5-tc3-hdmi.md)); local Stage 1 (GMBUS pin 11 EDID reads) in progress |
+| Onboard HDMI | DDI5 / TC3 (VBT `0x60d2`, GMBUS pin 11) | ✅ **v1.0 live-verified**: `1920x1200 @ 59 Hz` pure RGB 4:4:4 Metal 2; Stage 1 (GMBUS pin 11 256 B EDID) + Stage 2 (TGL TC3 `PHY=0x16A000 / PLL=0x46038` TMDS) + kernel EDID RGB-only sanitizer + `install-hdmi-boot-kick.sh` LaunchDaemon (25.2 s auto-lit boot, [WhateverXe#219](https://github.com/b00t0x/WhateverXe/issues/219)) |
 
 Known platform limits (inherent upstream): FairPlay / streaming DRM is permanently unsolvable
 (same as 10th-gen Intel graphics); x86 Hackintosh ceiling = macOS 26.x (27 is Apple Silicon only).
@@ -39,11 +39,12 @@ Known platform limits (inherent upstream): FairPlay / streaming DRM is permanent
 |---|---|
 | [`scripts/extract-panasonic-bios-ifr.py`](scripts/extract-panasonic-bios-ifr.py) | Panasonic AMI BIOS reverse pipeline: official `BIOS_xxx.exe` → CAB → PE `.rsrc` → MS-XCA **LZNT1** decompression to ROM → UEFI **LZMA** section → AMI Setup FFS (GUID `899407D7-…`) → human-readable IFR via IFRExtractor-RS. Used to locate `Low Power S0 Idle` = `Setup(0x1):0x3B` and `CFG Lock` = `CpuSetup:0x43` |
 | [`scripts/build-intelbtpatcher.py`](scripts/build-intelbtpatcher.py) | One-shot **IntelBTPatcher v2.5.0** builder for Tahoe: compiles an x86_64 kext against MacKernelSDK + the Lilu SDK, with Info.plist variable expansion and post-build verification of lifecycle symbols and userspace ABI leaks |
+| [`scripts/install-hdmi-boot-kick.sh`](scripts/install-hdmi-boot-kick.sh) | Installs system-level `/Library/LaunchDaemons/com.sv1.hdmi-kick.plist` to kick HDMI `FB1` once when macOS adopts GOP without calling `LightUpTMDS`, cutting cold HDMI boot from 58.7 s to **25.2 s** |
+| [`patches/whateverxe-sv1-v1.0.patch`](patches/whateverxe-sv1-v1.0.patch) | Clean unified diff against `WhateverXe 0.8.5` (`git apply -p1`): 4-register DKL PLL HBR fix, `-sv1-no-edp` + DDI0 AUX fast-fail, `-sv1-ddi5-hdmi` Stage 1 + Stage 2 (TGL TC3 HDMI TMDS), and kernel EDID RGB-only sanitizer |
 
-## Using efi/v0.9-template/
+## Using efi/v1.0-template/ (v0.9-template kept for reference)
 
-`efi/v0.9-template/` is a drop-in steady-state EFI template (config.plist + 4 SSDT sources)
-covering every verified item in the table above:
+`efi/v1.0-template/` is the **v1.0 dual-port steady-state EFI template** (Type-C + onboard native HDMI, `config.plist` + 4 SSDT sources; the Type-C-only baseline remains in `efi/v0.9-template/`):
 
 1. **You MUST generate your own SMBIOS.** The template ships placeholders
    (`CHANGE_ME_SERIAL_VIA_GENSMBIOS` / `CHANGE_ME_MLB_VIA_GENSMBIOS` / all-zero UUID).
