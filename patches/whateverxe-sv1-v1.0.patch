@@ -151,8 +151,8 @@ diff --git a/WhateverXe/kern_tgl_ddi5_hdmi.hpp b/WhateverXe/kern_tgl_ddi5_hdmi.h
 +}
 +#endif
 diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
---- a/WhateverXe/kern_xe.cpp	2026-11-25 18:18:18
-+++ b/WhateverXe/kern_xe.cpp	2026-11-25 17:56:42
+--- a/WhateverXe/kern_xe.cpp	2026-11-25 20:16:14
++++ b/WhateverXe/kern_xe.cpp	2026-11-25 19:56:54
 @@ -39,6 +39,7 @@
  #include "kern_xelp_link_requirements.hpp"
  #include "kern_display13_retirement.hpp"
@@ -311,7 +311,60 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
      } else {
          auto external=adlnOutputWiring;external.dsi=0;
          const bool dsi=adlnOutputWiring.dsi!=0;
-@@ -13038,10 +13175,81 @@
+@@ -12914,6 +13051,44 @@
+  return result;
+ }
+ 
++bool XE::processTGLSV1HDMIShutdown(KernelPatcher &p,size_t index,mach_vm_address_t address,size_t size) {
++ // Separate Display12 ownership: the fixed donor calls hwShutdown for system
++ // power-off/restart and its final override(false) precedes loss of MMIO power.
++ const char *shutdown="__ZN31AppleIntelFramebufferController10hwShutdownEP21AppleIntelFramebuffer";
++ const char *override="__ZN19AppleIntelPowerWell23overridePowerWellsStateEb";
++ const uint8_t entry[]={0x55,0x48,0x89,0xe5,0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x53,0x48,0x83,0xec,0x18};
++ const uint8_t powerEntry[]={0x55,0x48,0x89,0xe5,0x41,0x57,0x41,0x56,0x53,0x50,0x49,0x89,0xfe,0x48,0xff,0x05,0xa8,0x66,0x08,0x00};
++ const uint8_t powerCall[]={0xe8,0x3b,0x97,0,0};
++ const auto target=p.solveSymbol<mach_vm_address_t>(index,shutdown,address,size);p.clearError();
++ const auto power=p.solveSymbol<mach_vm_address_t>(index,override,address,size);p.clearError();
++ const auto delta=static_cast<int64_t>(reinterpret_cast<uintptr_t>(wrapTGLSV1HDMIShutdown)-(target+5));
++ const auto powerDelta=static_cast<int64_t>(reinterpret_cast<uintptr_t>(wrapTGLSV1HDMIPowerOverride)-(power+5));
++ bool known=!display13FramebufferRequested && tglSV1DDI5HDMI() && size>0x5b478 &&
++  target==address+0x5173a && power==address+0x5b464 &&
++  !memcmp(reinterpret_cast<const void *>(target),entry,sizeof(entry)) &&
++  !memcmp(reinterpret_cast<const void *>(power),powerEntry,sizeof(powerEntry)) &&
++  !memcmp(reinterpret_cast<const void *>(address+0x51d24),powerCall,sizeof(powerCall)) &&
++  delta==static_cast<int32_t>(delta) && powerDelta==static_cast<int32_t>(powerDelta);
++ // Display12 does not run Display13's IRQ installer. Resolve the public
++ // nonblocking gate APIs here too; never infer SDK-dependent virtual slots.
++ if(known) {
++  adlnWorkLoopInGate=p.solveSymbol(KernelPatcher::KernelID,"__ZNK10IOWorkLoop6inGateEv");p.clearError();
++  adlnWorkLoopTryClose=p.solveSymbol(KernelPatcher::KernelID,"__ZN10IOWorkLoop12tryCloseGateEv");p.clearError();
++  adlnWorkLoopOpen=p.solveSymbol(KernelPatcher::KernelID,"__ZN10IOWorkLoop8openGateEv");p.clearError();
++  known=adlnWorkLoopInGate && adlnWorkLoopTryClose && adlnWorkLoopOpen;
++ }
++ if(known) {
++  KernelPatcher::RouteRequest routes[]={
++   {shutdown,wrapTGLSV1HDMIShutdown,orgTGLSV1HDMIShutdown},
++   {override,wrapTGLSV1HDMIPowerOverride,orgTGLSV1HDMIPowerOverride}};
++  known=p.routeMultipleShort(index,routes,arrsize(routes),address,size);p.clearError();
++  if(known)tglSV1HDMIShutdownPowerCaller=address+0x51d29;
++ }
++ tglSV1HDMIShutdownReady=known;
++ IORegistryEntry::getRegistryRoot()->setProperty("WEXSV1HDMIShutdownReady",known);
++ return known;
++}
++
+ // One entry owns donor ABI/lifecycle repairs for every hardware backend.
+ // Backend installers cannot independently opt into or replace these hooks.
+ bool XE::processFramebufferKext(KernelPatcher &patcher,size_t index,mach_vm_address_t address,size_t size) {
+@@ -12929,6 +13104,7 @@
+  if(!routed)return false;
+  if(display13FramebufferRequested)
+   processDisplay13Shutdown(patcher,index,address,size);
++ if(tglSV1DDI5HDMI())processTGLSV1HDMIShutdown(patcher,index,address,size);
+ 
+  framebufferDonorCommonReady=processFramebufferCommon(patcher,index,address,size);
+  // Install hardware routes even after a common failure so their diagnostics
+@@ -13038,10 +13214,91 @@
   return bound;
  }
  
@@ -327,17 +380,27 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +// boolean records our own balanced reference, never a borrowed native count.
 +struct SV1HDMI2State {
 + void *controller {},*port {},*access {},*power {};
++ // Published after our first TC3 clock transaction until controller stop.
++ // This is a write-protection marker, not a power reference. Keep protecting
++ // the stopped bit too: a peer may still carry a pre-stop RMW sample.
++ void *gateAccess {};
 + void (*getDDI)(void *,uint32_t) {},(*putDDI)(void *,uint32_t) {};
 + TGLFiaPort fia {};
 + bool hooksReady {},bankFaulted {},domainsHeld {},auxHeld {},coldHeld {},ddiHeld {};
 + bool touched {},clockReady {},signalReady {};
-+ uint32_t rate {},reference {},voltageHold {};
++ bool stopping {},shutdownBlocked {};
++ // A failed native release may already have written software mode0. Keep
++ // its independent access lease and failure across later FB shutdown calls.
++ bool modeReleaseFailed {};
++ void *shutdownPort {},*shutdownPower {};
++ uintptr_t pgReleaseThread {};uint32_t pgReleaseEngineCalls {};
++ uint32_t rate {},reference {},voltageHold {},retiring {};
 + uint32_t enables {},disables {},signals {},lightUps {},lastRateKHz {};
 + uint32_t lastStatus {uint32_t(kIOReturnNotReady)};
 +};
 +static SV1HDMI2State sv1HDMI2;
-+// Native TC clock callers also RMW the shared gate word. Serialize the
-+// complete read/modify/write transaction, not only our final MMIO write.
++// Scope for DDI5-only transactions. Never wrap an unrelated native clock
++// callback: its lock order and training timing belong to the native driver.
 +struct SV1HDMI2ClockScope {
 + IORecursiveLock *mutex;
 + explicit SV1HDMI2ClockScope(IORecursiveLock *lock):mutex(lock) {if(mutex)IORecursiveLockLock(mutex);}
@@ -394,7 +457,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  }
  
  bool XE::wrapFramebufferComputeLanes(void *argument,const void *timing,uint32_t bpp,uint32_t available,uint32_t *lanes) {
-@@ -13076,7 +13284,9 @@
+@@ -13076,7 +13333,9 @@
    // ADL-S TC-numbered DDIs are Combo; native mode alone is not a PHY ID.
    const bool bound=config==reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(self->tglPlatformCopy)+0x20+24*ddi);
    if(!bound)return req;
@@ -405,7 +468,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
     req={self->xeProfile.display,R::PHY::Combo,R::Protocol::HDMI};
    else {
     const auto route=self->tglSSTRoutes().external(ddi,mode);
-@@ -13323,7 +13533,7 @@
+@@ -13323,7 +13582,7 @@
  				IORegistryEntry::getRegistryRoot()->setProperty("TGLComboAUXGateReady", known);
  				patcher.clearError();
  			}
@@ -414,7 +477,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  				// Exact donor hwDoGMBusRequest+0x335: it passes the assembled
  				// GMBUS0 value as an MMIO address and the bus number as data.
  				// Fix argument construction, retaining the native virtual write.
-@@ -13372,6 +13582,29 @@
+@@ -13372,6 +13631,29 @@
  				const bool routed = patcher.routeMultiple(index, &observe, 1, address, size);
  				IORegistryEntry::getRegistryRoot()->setProperty("TGLWEGRouteGMBus", routed);
  				patcher.clearError();
@@ -444,7 +507,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  			}
  
              processNativePanel(patcher,index,address,size);
-@@ -13414,6 +13647,40 @@
+@@ -13414,6 +13696,40 @@
  				IORegistryEntry::getRegistryRoot()->setProperty("TGLFBIRQRouted",tglFBIRQReady);patcher.clearError();
  			}
  
@@ -485,7 +548,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  			{
  				KernelPatcher::RouteRequest observe("__ZN21AppleIntelFramebuffer11getDDCBlockEijjjPhPy", wrapTGLTopDDC, orgTGLTopDDC);
  				const bool routed = patcher.routeMultiple(index, &observe, 1, address, size);
-@@ -14032,6 +14299,27 @@
+@@ -14032,6 +14348,27 @@
      patcher.clearError();
     }
     IORegistryEntry::getRegistryRoot()->setProperty("WhateverXeDPAltFiaReady",tglDPAltFiaReady);
@@ -501,7 +564,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +     !memcmp(reinterpret_cast<void *>(get),getEntry,sizeof(getEntry)) &&
 +     !memcmp(reinterpret_cast<void *>(put),putEntry,sizeof(putEntry)) &&
 +     tglModeTransitionLock && tglDekelReady && tglNativeFiaReady && tglDPAltFiaReady &&
-+     tglTCNativeFunctions.complete() && tglAUXParentReady && tglClockOffCaller &&
++     tglTCNativeFunctions.complete() && tglAUXParentReady && tglClockOffCaller && tglSV1HDMIShutdownReady &&
 +     orgComboEnableClocks && orgTGLDisableClocks && orgTGLSignalLevels &&
 +     orgTGLLightUpTMDS && orgTGLDisableDisplay && orgTGLRegisterRead && orgTGLRegisterWrite;
 +    if(h.hooksReady) {
@@ -513,7 +576,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
     if(adlsDisplaySelected) {
      // Keep the physical DDI in every port/power/display object. Only the
      // native Combo PLL indices are translated, under the firmware-route entry
-@@ -14649,6 +14937,20 @@
+@@ -14649,6 +14986,20 @@
   }
   auto config=reinterpret_cast<uint32_t *>(copy+0x20);
   platform=copy;self->tglHDMIWiringApplied=true;
@@ -534,7 +597,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(self->adlsDisplaySelected)IORegistryEntry::getRegistryRoot()->setProperty("ADLSDPWiringApplied",self->adlsWiring.dp,32);
   IORegistryEntry::getRegistryRoot()->setProperty("TGLHDMIWiringApplied",self->adlsDisplaySelected?self->adlsWiring.hdmi:self->tglHDMIWiring.hdmi,32);
   // Preserve the existing TC2 machine's diagnostic names for old collectors.
-@@ -14666,6 +14968,8 @@
+@@ -14666,6 +15017,8 @@
  void XE::wrapTGLFBSetupIRQ(void *controller,void *workloop) {
   auto r=tglFBIRQBegin(2,controller,reinterpret_cast<uintptr_t>(workloop),reinterpret_cast<uintptr_t>(__builtin_return_address(0)));
   FunctionCast(wrapTGLFBSetupIRQ,callbackXE->orgTGLFBSetupIRQ)(controller,workloop);
@@ -543,7 +606,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   tglFBIRQEnd(r,0);
  }
  
-@@ -14903,6 +15207,18 @@
+@@ -14903,6 +15256,18 @@
   }
  
  	that->setProperty("TGLStartEntered", true);
@@ -562,25 +625,37 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(!tglLoadTCWiring(provider)) {
    that->setProperty("TGLStartBlockedByTCWiring",true);return false;
   }
-@@ -17441,11 +17757,28 @@
+@@ -17420,10 +17785,24 @@
+  }
+  if(!self->tglTCModeAllowed(traceDDI,mode))return kIOReturnNotReady;
+  auto transitionLock=self->tglModeResultReady && traceDDI>=3 && traceDDI<=8 ? self->tglModeTransitionLock : nullptr;
++ const bool tcHDMI=traceConfig && self->tglSV1DDI5HDMI(traceConfig);
++ // Native display stop may join another thread that uses Mode. Drain before
++ // taking the FIA transaction lock; keep enable admission closed across the
++ // gap until mode0 has acquired that lock itself.
++ if(tcHDMI && mode==0) {
++  if(!transitionLock)return kIOReturnNotReady;
++  IORecursiveLockLock(transitionLock);++sv1HDMI2.retiring;IORecursiveLockUnlock(transitionLock);
++  const bool drained=tglSV1HDMI2Drain(self->tglObservationController,true);
++  IORecursiveLockLock(transitionLock);--sv1HDMI2.retiring;
++  if(!drained){IORecursiveLockUnlock(transitionLock);return kIOReturnNotReady;}
++ }
+  if(transitionLock) {
+   tglAUXRecord(port,8,false,0,mode,0);
+-  IORecursiveLockLock(transitionLock);
++  if(!(tcHDMI && mode==0))IORecursiveLockLock(transitionLock);
+   tglAUXRecord(port,8,true,0,mode,0);
++  if(tcHDMI && mode!=0 && sv1HDMI2.stopping) {
++   IORecursiveLockUnlock(transitionLock);return kIOReturnNotReady;
++  }
+   tglRecordNativeModeBinding(port,traceDDI,mode);
+  }
+  tglRecordStartOrder(10,port,traceDDI,mode,*reinterpret_cast<uint32_t *>(traceBytes+0x550));
+@@ -17441,11 +17820,14 @@
   // Select fixed-link requirements after the existing native admission. Native
   // owns cold/GOP mode acquisition on Display12, with our mapped FIA accesses.
   using LR=XELP::LinkRequirements;
 - const LR fixed{self->xeProfile.display,self->tglLegacyTCEligible(traceDDI)?LR::PHY::TC:LR::PHY::None,LR::Protocol::FixedDP};
-+ const bool tcHDMI=traceConfig && self->tglSV1DDI5HDMI(traceConfig);
-+ // Stop a retained HDMI link before native mode0 relinquishes FIA/AUX.
-+ // HPD may already be low. Native disableDisplay owns pipe/plane stop;
-+ // the clock adapter independently requires source idle before power put.
-+ if(tcHDMI && mode==0 && !tglSV1HDMI2Clocks(self->tglObservationController,port,nullptr,nullptr,false)) {
-+  auto path=self->orgTGLPathLookup?FunctionCast(wrapTGLPathLookup,self->orgTGLPathLookup)(port):nullptr;
-+  auto fb=path?TGLTCNativeBinding::field<void *>(path,0x32B0):nullptr;
-+  if(path && fb && TGLTCNativeBinding::field<void *>(path,0x3648)==port &&
-+     TGLTCNativeBinding::field<void *>(fb,0x1D0)==self->tglObservationController)
-+   wrapTGLDisableDisplay(self->tglObservationController,fb,path,0);
-+  if(!tglSV1HDMI2Clocks(self->tglObservationController,port,nullptr,nullptr,false)) {
-+   if(transitionLock)IORecursiveLockUnlock(transitionLock);return kIOReturnNotReady;
-+  }
-+ }
 + const LR fixed{self->xeProfile.display,(tcHDMI || self->tglLegacyTCEligible(traceDDI))?LR::PHY::TC:LR::PHY::None,
 +  tcHDMI?LR::Protocol::HDMI:LR::Protocol::FixedDP};
   const bool fiaEligible=dpAltTransaction || ((mode==0 || mode==4) && traceDDI<9 &&
@@ -592,7 +667,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	auto result = FunctionCast(wrapTGLSetPortMode, callbackXE->orgTGLSetPortMode)(port, mode);
   const bool fiaFailed=fiaScope.failed();fiaScope.finish();
   if(fiaFailed && !result)result=kIOReturnNotReady;
-@@ -17469,6 +17802,10 @@
+@@ -17469,6 +17851,10 @@
    uint32_t record[] {count,portConfig[0],mode,actual,rawResult,result};
    IORegistryEntry::getRegistryRoot()->setProperty("TGLModeResultCorrection",record,sizeof(record));
   }
@@ -603,7 +678,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  
  	tglAUXRecord(port, 1, true, result, mode, 0);
  	tglConnectionRecord(port, 2, true, result, mode, caller);
-@@ -17716,7 +18053,7 @@
+@@ -17716,7 +18102,7 @@
   // Qualified DP-alt ports need TC-cold blocked before the native mode/FIA
   // transaction. Keep the controller-wide bootstrap token until inherited
   // and runtime use can be fully inventoried; never unblock from a zero AUX count.
@@ -612,7 +687,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   tglTCBootstrapRun(controller,callbackXE->tglPcodeNativeReady());
   if(callbackXE->tglBootstrapAUXReady && __atomic_load_n(&tglTCBootstrap.stage,__ATOMIC_ACQUIRE)==2 &&
      tglTCBootstrap.controller==controller && tglTCBootstrap.lock && tglTCBootstrap.record[4]==0) {
-@@ -17791,6 +18128,8 @@
+@@ -17791,6 +18177,8 @@
   // Match the native void timeout convention; retain a memory-only diagnostic.
   // No logging, registry calls, or sleep may be added to the microWait path.
   if (!lease.acquired()) { __atomic_fetch_add(&tglPcodeGateFailures[2],1,__ATOMIC_RELAXED);return; }
@@ -621,7 +696,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   FunctionCast(wrapTGLMailboxWrite,self->orgTGLMailboxWrite)(controller,command,data,microWait);
  }
  
-@@ -17850,14 +18189,17 @@
+@@ -17850,14 +18238,17 @@
  // a lock for native power transitions or a claim of concurrent AUX support.
  void XE::wrapTGLEnableAUXPower(void *power, uint32_t ddi) {
  	auto self = callbackXE;
@@ -642,7 +717,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
    tglAUXRecord(port,9,true,0,*reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(power)+0x28),
     *reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(power)+0x54+4*ddi),self->tglAUXParentRefs[ddi],1);
  		++self->tglAUXParentRefs[ddi];
-@@ -17868,7 +18210,9 @@
+@@ -17868,7 +18259,9 @@
  
  void XE::wrapTGLDisableAUXPower(void *power, uint32_t ddi) {
  	auto self = callbackXE;
@@ -653,7 +728,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	void *port = hold ? reinterpret_cast<void *(*)(uint32_t)>(self->tglPortByDDI)(ddi) : nullptr;
  	auto bytes = static_cast<uint8_t *>(power);
  	// EFI refs have no matching extra PG ref. Consume those first, including
-@@ -17884,13 +18228,25 @@
+@@ -17884,13 +18277,25 @@
  			--self->tglAUXParentRefs[ddi];
    tglAUXRecord(port,9,false,0,*reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(power)+0x28),
     *reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(power)+0x54+4*ddi),self->tglAUXParentRefs[ddi],0);
@@ -680,7 +755,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	const auto header = packet && length >= 4 ? packet[0] : 0;
  	const uint32_t args = length | (static_cast<uint32_t>(flag) << 16);
  	tglAUXRecord(port, 0, false, 0, command, args, header, header);
-@@ -18234,6 +18590,14 @@
+@@ -18234,6 +18639,14 @@
  }
  
  uint32_t XE::wrapTGLGMBus(void *controller, uint32_t bus, uint32_t speed, void *request) {
@@ -695,7 +770,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(callbackXE->adlsDisplaySelected && !callbackXE->tglHDMIDDCEligible(bus)) {
    if(request)*reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(request)+0x1C)=0xE00002C2;
    return 0xE00002C2;
-@@ -18271,7 +18635,20 @@
+@@ -18271,7 +18684,20 @@
  		observation = &slot;
  		break;
  	}
@@ -716,7 +791,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	if (observation) {
  		r[19] = observation->reads; r[20] = observation->first; r[21] = observation->last;
  		r[22] = observation->combined; r[23] = observation->firstError;
-@@ -18351,6 +18728,30 @@
+@@ -18351,6 +18777,30 @@
  	tglTrace(1, id, false, block, force, 0, 0);
  	const auto r = FunctionCast(wrapTGLPortDDC, callbackXE->orgTGLPortDDC)(port, block, data, force);
  	tglTrace(1, id, true, block, force, r, 0);
@@ -747,7 +822,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	cachePanelDepth(port,block,data,r);
  	if (r == 0 && data && (block == 1 || block == 2)) {
  		char key[40]; snprintf(key, sizeof(key), "TGLWEGPort%uDDC%s", id, block == 1 ? "Base" : "Extension");
-@@ -18886,6 +19287,7 @@
+@@ -18886,6 +19336,7 @@
  void XE::wrapTGLControllerStop(void *controller, IOService *provider) {
   auto s=callbackXE;
   if(!__sync_bool_compare_and_swap(&s->tglStopInProgress,false,true))return;
@@ -755,11 +830,58 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(__atomic_load_n(&s->tglStopComplete,__ATOMIC_ACQUIRE)) {
    __atomic_store_n(&s->tglStopInProgress,false,__ATOMIC_RELEASE);return;
   }
-@@ -19529,7 +19931,11 @@
+@@ -18927,6 +19378,19 @@
+   if(!released){blocked(2);return;}
+  }
+  if(!retireDisplay13Controller(controller)){blocked(3);return;}
++ if(s->tglSV1DDI5HDMI() && controller==s->tglObservationController && s->tglModeTransitionLock) {
++  IORecursiveLockLock(s->tglModeTransitionLock);sv1HDMI2.stopping=true;IORecursiveLockUnlock(s->tglModeTransitionLock);
++ }
++ if(s->tglSV1DDI5HDMI() && controller==s->tglObservationController &&
++    __atomic_load_n(&sv1HDMI2.modeReleaseFailed,__ATOMIC_ACQUIRE)){blocked(5);return;}
++ if(!tglSV1HDMI2Drain(controller,true)){blocked(4);return;}
++ if(s->tglSV1DDI5HDMI() && s->tglDekelLock) {
++  const auto access=TGLTCNativeBinding::field<void *>(controller,0xC40);
++  const auto irq=IOSimpleLockLockDisableInterrupt(s->tglDekelLock);
++  if(__atomic_load_n(&sv1HDMI2.gateAccess,__ATOMIC_ACQUIRE)==access)
++   __atomic_store_n(&sv1HDMI2.gateAccess,static_cast<void *>(nullptr),__ATOMIC_RELEASE);
++  IOSimpleLockUnlockEnableInterrupt(s->tglDekelLock,irq);
++ }
+  FunctionCast(wrapTGLControllerStop,s->orgTGLControllerStop)(controller,provider);
+  tglRecordStartOrder(8,controller);
+  __atomic_store_n(&s->tglStopComplete,true,__ATOMIC_RELEASE);
+@@ -19494,6 +19958,13 @@
+ 	tglObservePath(nullptr, path, 4, false, 0, flag, caller);
+ 	auto s = callbackXE;
+ 	auto port = path ? *reinterpret_cast<void **>(static_cast<uint8_t *>(path) + 0x3648) : nullptr;
++ auto config=port?TGLTCNativeBinding::field<uint32_t *>(port,0x548):nullptr;
++ const bool tcHDMI=config && s->tglSV1DDI5HDMI(config);
++ auto modeMutex=tcHDMI?s->tglModeTransitionLock:nullptr;
++ if(tcHDMI && !modeMutex)return kIOReturnNotReady;
++ if(modeMutex) {
++  IORecursiveLockLock(modeMutex);++sv1HDMI2.retiring;IORecursiveLockUnlock(modeMutex);
++ }
+ 	auto &tx = tglClockOffTransaction;
+ 	const auto thread = reinterpret_cast<uintptr_t>(current_thread());
+ 	const bool owned = s->tglClockOffCaller && tglClockOrderTarget(controller, port, path, fb) &&
+@@ -19512,7 +19983,13 @@
+ 		__sync_lock_release(&tx.thread);
+ 	}
+ 	tglObservePath(nullptr, path, 4, true, r, flag, caller);
+-	return r;
++ // Native owns stopping pipe/plane/buffer. Release Stage2 only after its
++ // completion, with a fresh hardware-idle proof; never force-clear a live link.
++ const bool stopped=!tcHDMI || tglSV1HDMI2Drain(controller,false);
++ if(modeMutex) {
++  IORecursiveLockLock(modeMutex);--sv1HDMI2.retiring;IORecursiveLockUnlock(modeMutex);
++ }
++ return r ? r : stopped ? 0 : kIOReturnNotReady;
  }
  
+ volatile uint8_t *XE::tglClockOrderTarget(void *controller, void *port, void *path, void *fb) {
+@@ -19530,6 +20007,9 @@
+ 
  void XE::wrapTGLDisableClocks(void *controller, void *port, void *otherPort) {
-+ SV1HDMI2ClockScope shared(callbackXE->tglSV1DDI5HDMI()?callbackXE->tglModeTransitionLock:nullptr);
   auto config=port?*reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(port)+0x548):nullptr;
 + if(callbackXE->tglSV1DDI5HDMI(config) && config) {
 +  tglSV1HDMI2Clocks(controller,port,otherPort,nullptr,false);return;
@@ -767,7 +889,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   const bool combo=callbackXE->adlsDisplaySelected || (config && config[0]<2);
   bool keepPLL=false;
   if(combo && (!comboClockTarget(controller,port,otherPort) || !comboBeginClock(controller,port,false,keepPLL))) {
-@@ -19577,12 +19983,200 @@
+@@ -19577,12 +20057,386 @@
   tglTransitionRecord(32,true,port,reinterpret_cast<uintptr_t>(controller),reinterpret_cast<uintptr_t>(otherPort),0);
  }
  
@@ -823,6 +945,9 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 + void bankFault(){s.bankFaulted=true;}
 + void delayUs(unsigned n){IODelay(n);}
 + bool stop() {
++  // A native PG1 put synchronously calls the engine wrapper. It must consume
++  // that callback without entering another resource-release transaction.
++  if(__atomic_load_n(&s.pgReleaseThread,__ATOMIC_ACQUIRE))return false;
 +  if(s.touched) {
 +   if(!quiescent(5))return false;
 +   // DDI IO is acquired after PLL lock and released before PLL power off.
@@ -830,20 +955,183 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +   if(!TGLDDI5HDMI::Clock::disable(*this,s.fia))return false;
 +   s.touched=s.clockReady=s.signalReady=false;
 +  }
++  // The PLL is off now. Native power puts may recalculate voltage, so
++  // withdraw our floor before those puts, including a retried cold release.
++  __atomic_store_n(&s.voltageHold,0U,__ATOMIC_RELEASE);
 +  if(s.auxHeld){callbackXE->tglTCNativeFunctions.putAux(s.port);s.auxHeld=false;}
 +  if(s.domainsHeld) {
++   // Only this thread may pass the native engine callback during the final
++   // PG1 put. At this point any touched PLL is stopped, DDI/AUX are released
++   // and the voltage floor is down. Keep our PG ownership until both puts
++   // return; a recursive stop is never allowed to transfer those refs twice.
++   __atomic_store_n(&s.pgReleaseThread,reinterpret_cast<uintptr_t>(current_thread()),__ATOMIC_RELEASE);
 +   callbackXE->tglTCNativeFunctions.putPG(s.power,3);
 +   callbackXE->tglTCNativeFunctions.putPG(s.power,1);s.domainsHeld=false;
++   __atomic_store_n(&s.pgReleaseThread,uintptr_t(0),__ATOMIC_RELEASE);
 +  }
 +  if(s.coldHeld) {
 +   TGLTCBootstrapIO cold{tglTCBootstrap,reinterpret_cast<uintptr_t>(current_thread())};
 +   if(!tglTCBootstrap.cold.release(cold,reinterpret_cast<uintptr_t>(s.controller),5,TGLTCCold::Use::Scanout).ok())return false;
 +   s.coldHeld=false;
 +  }
-+  __atomic_store_n(&s.voltageHold,0U,__ATOMIC_RELEASE);
-+  s.port=s.controller=s.access=s.power=nullptr;s.rate=s.reference=0;return true;
++  s.port=s.access=s.power=nullptr;s.rate=s.reference=0;
++  __atomic_store_n(&s.controller,static_cast<void *>(nullptr),__ATOMIC_RELEASE);return true;
 + }
 +};
++
++bool XE::tglSV1HDMI2EngineRelease(void *power) {
++ auto &s=sv1HDMI2;
++ const auto thread=__atomic_load_n(&s.pgReleaseThread,__ATOMIC_ACQUIRE);
++ if(!thread || thread!=reinterpret_cast<uintptr_t>(current_thread()))return false;
++ // The matching thread still owns Mode. No MMIO reads are possible after
++ // the native PG1 hardware release; use the completed stop's retained proof.
++ return power && power==s.power && s.domainsHeld && !s.touched &&
++  !s.clockReady && !s.signalReady && !s.ddiHeld && !s.auxHeld &&
++  !__atomic_load_n(&s.voltageHold,__ATOMIC_ACQUIRE);
++}
++
++bool XE::tglSV1HDMI2Drain(void *controller,bool stopScanout) {
++ auto self=callbackXE;
++ if(!self->tglSV1DDI5HDMI() || !controller || controller!=self->tglObservationController)return true;
++ // Native display/lifecycle serialization excludes a new activation here.
++ // Publication spans acquisition through the final put, so an untouched peer
++ // or an already-drained HDMI owner does not acquire our Mode lock.
++ if(!__atomic_load_n(&sv1HDMI2.controller,__ATOMIC_ACQUIRE))return true;
++ auto mutex=self->tglModeTransitionLock;if(!mutex)return false;
++ auto &s=sv1HDMI2;void *port=nullptr;
++ IORecursiveLockLock(mutex);++s.retiring;
++ SV1HDMI2IO io{s};
++ const bool held=s.touched || s.coldHeld;
++ bool ok=(!s.controller || s.controller==controller) && io.stop();
++ if(ok && held)__atomic_add_fetch(&s.disables,1U,__ATOMIC_RELAXED);
++ if(!ok && stopScanout && s.controller==controller && s.port) {
++  port=s.port;static_cast<OSObject *>(port)->retain();
++ }
++ IORecursiveLockUnlock(mutex);
++ if(port) {
++  // Native callers retain their display/workloop serialization. Do not carry
++  // our Mode lock into native lookup/disableDisplay: native callbacks can take
++  // the FB mutex before reentering our clock/Mode adapters on another thread.
++  auto path=self->orgTGLPathLookup?FunctionCast(wrapTGLPathLookup,self->orgTGLPathLookup)(port):nullptr;
++  auto fb=path?TGLTCNativeBinding::field<void *>(path,0x32B0):nullptr;
++  const bool bound=path && fb && TGLTCNativeBinding::field<void *>(path,0x3648)==port &&
++   TGLTCNativeBinding::field<void *>(fb,0x1D0)==controller;
++  const auto native=bound?wrapTGLDisableDisplay(controller,fb,path,0):uint32_t(kIOReturnNotReady);
++  IORecursiveLockLock(mutex);
++  const bool retained=s.touched || s.coldHeld;
++  const bool stopped=(!s.controller || (s.controller==controller && s.port==port)) && io.stop();
++  if(stopped && retained)__atomic_add_fetch(&s.disables,1U,__ATOMIC_RELAXED);
++  ok=!native && stopped;IORecursiveLockUnlock(mutex);
++  static_cast<OSObject *>(port)->release();
++ }
++ IORecursiveLockLock(mutex);
++ if(!ok && s.stopping)s.shutdownBlocked=true;
++ --s.retiring;IORecursiveLockUnlock(mutex);
++ sv1HDMI2Publish(ok?0:kIOReturnNotReady);return ok;
++}
++
++// Drain only our Stage2 resources, then return native TC3 legacy ownership
++// before the donor's final override(false) can suspend power banks. hwShutdown
++// supplies controller lifetime; the workloop excludes hotplug while native
++// mode0 resets software outside the Mode transaction. No Mode -> workloop wait.
++bool XE::tglSV1HDMI2FinishShutdown(void *controller) {
++ auto self=callbackXE;auto &s=sv1HDMI2;
++ if(!self->tglSV1DDI5HDMI() || !controller || controller!=self->tglObservationController)return true;
++ if(__atomic_load_n(&s.modeReleaseFailed,__ATOMIC_ACQUIRE))return false;
++ if(!tglSV1HDMI2Drain(controller,false))return false;
++ auto &f=self->tglTCNativeFunctions;
++ if(!f.complete() || *f.controllerSlot!=controller)return false;
++ auto port=f.portByDDI(5);
++ if(!port)return true; // No native HDMI object acquired ownership.
++ auto config=TGLTCNativeBinding::field<uint32_t *>(port,0x548);
++ if(!config || !self->tglSV1DDI5HDMI(config))return false;
++ // Native lifecycle serialization makes this software-only fast path safe.
++ // In particular, do not power up TC3 on Type-C-only/already-unplugged boots.
++ const auto mode=TGLTCNativeBinding::field<uint32_t>(port,0x550);
++ if(mode==0)return true;
++ if(mode!=4)return false;
++ auto mutex=self->tglModeTransitionLock;
++ auto gate=TGLTCNativeBinding::field<IOWorkLoop *>(controller,0xE00);
++ if(!mutex || !gate || !self->adlnWorkLoopInGate || !self->adlnWorkLoopTryClose || !self->adlnWorkLoopOpen)return false;
++ bool acquired=false;
++ if(!reinterpret_cast<bool (*)(const IOWorkLoop *)>(self->adlnWorkLoopInGate)(gate)) {
++  acquired=reinterpret_cast<bool (*)(IOWorkLoop *)>(self->adlnWorkLoopTryClose)(gate);
++  if(!acquired)return false;
++ }
++ static_cast<OSObject *>(port)->retain();
++ IORecursiveLockLock(mutex);
++ auto map=OSDynamicCast(IOMemoryMap,TGLTCNativeBinding::field<OSObject *>(controller,0xC70));
++ const auto binding=TGLTCNativeBinding::bind(f,controller,port,5,map?map->getVirtualAddress():0,map?map->getLength():0);
++ bool ok=binding.ready();bool leased=false;TGLFiaPort fia;
++ if(ok && binding.nativeMode()!=0) {
++  ok=binding.nativeMode()==4 && self->orgTGLPortReadReg;
++  if(ok) {
++   // Native mode4 and Stage2 own distinct refs. This temporary lease survives
++   // native mode0's AUX put, including C58's native-AUX-suppressed branch.
++   f.getPG(binding.power,3);f.getAux(port);leased=true;
++   ok=tglLegacyFia(port,fia);
++  }
++ }
++ IORecursiveLockUnlock(mutex);
++ if(ok && leased) {
++  // Do not carry Mode into the wrapper's stopScanout/display-disable path.
++  const auto result=wrapTGLSetPortMode(port,0);
++  IORecursiveLockLock(mutex);
++  const auto owner=FunctionCast(wrapTGLPortReadReg,self->orgTGLPortReadReg)(port,fia.owned);
++  ok=!result && TGLTCNativeBinding::field<uint32_t>(port,0x550)==0 &&
++   owner!=UINT32_MAX && !(owner&fia.readyMask);
++  if(!ok) {
++   // Even a failed HAL may have dropped native AUX and written mode0. Keep
++   // access powered, latch across FBs and prohibit controller destruction.
++   s.shutdownPort=port;s.shutdownPower=binding.power;
++   __atomic_store_n(&s.modeReleaseFailed,true,__ATOMIC_RELEASE);
++  }
++  IORecursiveLockUnlock(mutex);
++ }
++ if(leased && !__atomic_load_n(&s.modeReleaseFailed,__ATOMIC_ACQUIRE)) {
++  IORecursiveLockLock(mutex);f.putAux(port);f.putPG(binding.power,3);IORecursiveLockUnlock(mutex);
++ }
++ if(!__atomic_load_n(&s.modeReleaseFailed,__ATOMIC_ACQUIRE))static_cast<OSObject *>(port)->release();
++ if(acquired)reinterpret_cast<void (*)(IOWorkLoop *)>(self->adlnWorkLoopOpen)(gate);
++ sv1HDMI2Publish(ok?0:kIOReturnNotReady);return ok;
++}
++
++uint32_t XE::wrapTGLSV1HDMIShutdown(void *controller,void *fb) {
++ auto self=callbackXE;const bool target=self->tglSV1DDI5HDMI() && controller && controller==self->tglObservationController;
++ auto mutex=target?self->tglModeTransitionLock:nullptr;
++ if(target && !mutex)return kIOReturnNotReady;
++ if(mutex) {
++  IORecursiveLockLock(mutex);sv1HDMI2.stopping=true;sv1HDMI2.shutdownBlocked=false;IORecursiveLockUnlock(mutex);
++ }
++ // The donor stops scanout. Its final power override is intercepted while
++ // MMIO and all WEX references are still valid; no Mode lock crosses native.
++ const auto native=FunctionCast(wrapTGLSV1HDMIShutdown,self->orgTGLSV1HDMIShutdown)(controller,fb);
++ bool blocked=target && __atomic_load_n(&sv1HDMI2.modeReleaseFailed,__ATOMIC_ACQUIRE);
++ if(mutex) {IORecursiveLockLock(mutex);blocked|=sv1HDMI2.shutdownBlocked;IORecursiveLockUnlock(mutex);}
++ // A non-final FB may stop HDMI before the final FB suspends power. On the
++ // final call mode0 is already done and this is a software-only no-op.
++ const bool stopped=!blocked && (native ? tglSV1HDMI2Drain(controller,false) : tglSV1HDMI2FinishShutdown(controller));
++ if(mutex) {
++  IORecursiveLockLock(mutex);blocked=sv1HDMI2.shutdownBlocked;IORecursiveLockUnlock(mutex);
++ }
++ const auto result=native?native:stopped && !blocked?0:uint32_t(kIOReturnNotReady);
++ if(target)sv1HDMI2Publish(result);return result;
++}
++
++void XE::wrapTGLSV1HDMIPowerOverride(void *power,bool enable) {
++ auto self=callbackXE;
++ if(!enable && self->tglSV1HDMIShutdownPowerCaller &&
++    reinterpret_cast<uintptr_t>(__builtin_return_address(0))==self->tglSV1HDMIShutdownPowerCaller) {
++  auto controller=power?TGLTCNativeBinding::field<void *>(power,0x10):nullptr;
++  if(!tglSV1HDMI2FinishShutdown(controller)) {
++   if(self->tglSV1DDI5HDMI() && controller==self->tglObservationController && self->tglModeTransitionLock) {
++    IORecursiveLockLock(self->tglModeTransitionLock);sv1HDMI2.shutdownBlocked=true;IORecursiveLockUnlock(self->tglModeTransitionLock);
++   }
++   return;
++  }
++ }
++ FunctionCast(wrapTGLSV1HDMIPowerOverride,self->orgTGLSV1HDMIPowerOverride)(power,enable);
++}
 +
 +bool XE::tglSV1HDMI2Clocks(void *controller,void *port,void *other,uint32_t *params,bool enable) {
 + auto self=callbackXE;auto config=port?TGLTCNativeBinding::field<uint32_t *>(port,0x548):nullptr;
@@ -860,7 +1148,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +   const bool held=s.touched || s.coldHeld;
 +   ok=io.stop();if(ok && held)__atomic_add_fetch(&s.disables,1U,__ATOMIC_RELAXED);break;
 +  }
-+  if(!s.hooksReady)break;
++  if(!s.hooksReady || s.stopping || s.retiring)break;
 +  const auto plan=TGLDDI5HDMI::Clock::calculate(params,TGLTCNativeBinding::field<uint32_t>(controller,0xEA8));
 +  if(!plan.valid() || s.bankFaulted || TGLTCNativeBinding::field<uint32_t>(port,0x550)!=4 || !tglDPAltColdReady(controller))break;
 +  // LightUpTMDS calls enableClocks again internally. Keep our exact live
@@ -874,7 +1162,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +  const auto binding=TGLTCNativeBinding::bind(self->tglTCNativeFunctions,controller,port,5,
 +   map?map->getVirtualAddress():0,map?map->getLength():0);
 +  if(!binding.ready())break;
-+  s.controller=controller;s.port=port;s.access=binding.manager;s.power=binding.power;
++  __atomic_store_n(&s.controller,controller,__ATOMIC_RELEASE);s.port=port;s.access=binding.manager;s.power=binding.power;
 +  TGLTCBootstrapIO cold{tglTCBootstrap,reinterpret_cast<uintptr_t>(current_thread())};
 +  if(!tglTCBootstrap.cold.acquire(cold,reinterpret_cast<uintptr_t>(controller),5,TGLTCCold::Use::Scanout).ok()) {io.stop();break;}
 +  s.coldHeld=true;
@@ -887,6 +1175,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 +  __atomic_store_n(&s.voltageHold,1U,__ATOMIC_RELEASE);
 +  if(!TGLPcode::transfer(cold,7,3,0).ok()){io.stop();break;}
 +  s.touched=true;
++  __atomic_store_n(&s.gateAccess,s.access,__ATOMIC_RELEASE);
 +  bool rollback=true;
 +  ok=TGLDDI5HDMI::Clock::disable(io,s.fia) && TGLDDI5HDMI::Clock::enable(io,s.fia,plan,&rollback);
 +  if(ok) {
@@ -920,6 +1209,25 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
 + // HDMI signal, do not execute the donor's late DP-default sequence.
 + IORecursiveLockUnlock(mutex);sv1HDMI2Publish(ok?0:kIOReturnNotReady);
 + return ok?0:kIOReturnNotReady;
++}
++
++bool XE::tglSV1HDMI2PeerGate(void *access,unsigned long reg,uint32_t value) {
++ // Native peer clocks may have sampled this shared word before our RMW.
++ // Preserve only our bit at the write boundary, under the same short IRQ
++ // lock as Clock::rmw. No Mode lock, native clock call or wait crosses it.
++ auto &s=sv1HDMI2;
++ if(!access || reg!=TGLDDI5HDMI::Port::Gate ||
++    __atomic_load_n(&s.gateAccess,__ATOMIC_ACQUIRE)!=access)return false;
++ const auto irq=IOSimpleLockLockDisableInterrupt(callbackXE->tglDekelLock);
++ const bool owned=__atomic_load_n(&s.gateAccess,__ATOMIC_ACQUIRE)==access;
++ if(owned) {
++  const auto current=comboClockRead(access,reg);
++  if(current!=UINT32_MAX)
++   comboClockWrite(access,reg,(value&~TGLDDI5HDMI::Port::GateBit)|(current&TGLDDI5HDMI::Port::GateBit));
++  else __atomic_store_n(&s.lastStatus,uint32_t(kIOReturnNotReady),__ATOMIC_RELAXED);
++ }
++ IOSimpleLockUnlockEnableInterrupt(callbackXE->tglDekelLock,irq);
++ return owned;
 +}
 +
  uint32_t XE::wrapTGLLightUpTMDS(void *controller, void *fb, void *path, const void *timing) {
@@ -969,11 +1277,9 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	tglObservePath(nullptr, path, 7, true, r, 0, caller);
  	tglObserveScanout(fb, plane, 7, true, r);
  	return r;
-@@ -19730,7 +20324,11 @@
- }
+@@ -19731,6 +20585,9 @@
  
  void XE::wrapTGLComboEnableClocks(void *controller,void *port,void *other,uint32_t *params) {
-+    SV1HDMI2ClockScope shared(callbackXE->tglSV1DDI5HDMI()?callbackXE->tglModeTransitionLock:nullptr);
      auto config=port?*reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(port)+0x548):nullptr;
 +    if(config && callbackXE->tglSV1DDI5HDMI(config)) {
 +        tglSV1HDMI2Clocks(controller,port,other,params,true);return;
@@ -981,7 +1287,46 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
      if(config && config[0]<2) {
          bool keep=false;
          if(!comboClockTarget(controller,port,other) || !comboBeginClock(controller,port,true,keep,other)) {
-@@ -20548,7 +21146,8 @@
+@@ -19840,7 +20697,27 @@
+ void XE::wrapTGLEngineDisable(void *power) {
+ 	auto caller = __builtin_return_address(0);
+ 	tglObserveEngine(power, 1, false, caller);
+-	FunctionCast(wrapTGLEngineDisable, callbackXE->orgTGLEngineDisable)(power);
++	const auto controller=power?TGLTCNativeBinding::field<void *>(power,0x10):nullptr;
++ const bool release=tglSV1HDMI2EngineRelease(power);
++ bool drained=true,consumed=false;
++ if(!release) {
++  auto mutex=callbackXE->tglModeTransitionLock;
++  const bool active=callbackXE->tglSV1DDI5HDMI() && controller==callbackXE->tglObservationController &&
++   __atomic_load_n(&sv1HDMI2.controller,__ATOMIC_ACQUIRE) && mutex;
++  if(active) {
++   // Keep the before/drain/after accounting in one Mode transaction. Another
++   // thread's callback cannot suppress this request, and the same-thread PG1
++   // callback is the sole native consumer when this drain releases the last PG.
++   IORecursiveLockLock(mutex);
++   const auto before=sv1HDMI2.pgReleaseEngineCalls;
++   drained=tglSV1HDMI2Drain(controller,false);
++   consumed=sv1HDMI2.pgReleaseEngineCalls!=before;
++   IORecursiveLockUnlock(mutex);
++  } else drained=tglSV1HDMI2Drain(controller,false);
++ }
++ if(!drained)return;
++ if(release)++sv1HDMI2.pgReleaseEngineCalls;
++ if(!consumed)FunctionCast(wrapTGLEngineDisable, callbackXE->orgTGLEngineDisable)(power);
+ 	tglObserveEngine(power, 1, true, caller);
+ }
+ 
+@@ -20061,7 +20938,8 @@
+ 		reinterpret_cast<uintptr_t>(__builtin_return_address(0))) : nullptr;
+  const bool trace=tglTransitionRegister(reg);
+  if(trace)tglTransitionRecord(36,false,access,reg,tglConnectionCaller(__builtin_return_address(0)),value);
+-	FunctionCast(wrapTGLRegisterWrite, callbackXE->orgTGLRegisterWrite)(access, reg, value);
++ if(!tglSV1HDMI2PeerGate(access,reg,value))
++  FunctionCast(wrapTGLRegisterWrite, callbackXE->orgTGLRegisterWrite)(access, reg, value);
+  // Sample PWM only at a native duty write while its caller owns power.
+  // IORegistry reads consume this receipt; they never touch live MMIO.
+  if(callbackXE->tglActive && reg==0xC8258 && callbackXE->orgTGLRegisterRead) {
+@@ -20548,7 +21426,8 @@
    FunctionCast(wrapTGLPortReadReg,self->orgTGLPortReadReg)(port,fia.owned)!=~0U;
  }
  
@@ -991,7 +1336,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  // mode mutex at native powered mode/lanes accesses: mode4's AUX acquisition
  // precedes the ready/owner accesses and its release follows owner clear.
  // Do not substitute a DP-alt bootstrap hold or a boot probe for this lifetime.
-@@ -20557,8 +21156,9 @@
+@@ -20557,8 +21436,9 @@
   if(!p || !self->tglActive || !self->tglNativeFiaReady || !self->tglDPAltFiaReady)return false;
   auto c=*reinterpret_cast<uint32_t **>(p+0x548);
   auto access=*reinterpret_cast<uint8_t **>(p+0x578);
@@ -1003,7 +1348,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
      !access || !*reinterpret_cast<volatile uint8_t **>(access+0x50) ||
      *reinterpret_cast<uint32_t *>(access+0x60)<0x1638C4)return false;
   TGLTypeCPort tc;TGLFiaPort actual;
-@@ -20572,7 +21172,7 @@
+@@ -20572,7 +21452,7 @@
   auto self=callbackXE;auto p=static_cast<uint8_t *>(port);auto c=*reinterpret_cast<uint32_t **>(p+0x548);
   const auto mode=*reinterpret_cast<uint32_t *>(p+0x550);
   const bool alt=c && c[0]<9 && (self->tglDPAltCandidates&(1U<<c[0])) && mode==3;
@@ -1012,7 +1357,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(alt || legacy) {
    auto lock=self->tglModeTransitionLock;if(!lock)return 0;IORecursiveLockLock(lock);
    TGLFiaPort fia;uint32_t value=0;
-@@ -20589,7 +21189,7 @@
+@@ -20589,7 +21469,7 @@
   auto self=callbackXE;auto p=static_cast<uint8_t *>(port);auto c=*reinterpret_cast<uint32_t **>(p+0x548);
   const auto mode=*reinterpret_cast<uint32_t *>(p+0x550);
   const bool alt=c && c[0]<9 && (self->tglDPAltCandidates&(1U<<c[0])) && mode==3;
@@ -1021,7 +1366,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
   if(alt || legacy) {
    if(lanes!=1 && lanes!=2 && lanes!=4)return;
    // Admitted fixed routes have no VBT lane reversal; both transports use
-@@ -20613,6 +21213,8 @@
+@@ -20613,6 +21493,8 @@
  // Linux v6.12 tgl_dkl_phy_trans_dp_hbr2. Use its synchronous PortDriveConfig
  // override, keeping the native lane mask, RMW, PMD hook and return value.
  uint32_t XE::wrapTGLSignalLevels(void *port, uint32_t swing, uint32_t emphasis, void *overrideConfig) {
@@ -1030,7 +1375,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	uint32_t comboResult=0;
  	if(tglProgramComboSignal(port,swing,emphasis,overrideConfig,comboResult))return comboResult;
  	auto bytes = static_cast<uint8_t *>(port);
-@@ -20672,6 +21274,8 @@
+@@ -20672,6 +21554,8 @@
  // Preserve their pre-call value only for the donor's false/clear operation.
  // True/gating requests and unrelated paths keep original behavior.
  void XE::wrapTGLPhyClockGating(void *port, bool gate) {
@@ -1039,7 +1384,7 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  	auto bytes = static_cast<uint8_t *>(port);
  	auto config = *reinterpret_cast<uint32_t **>(bytes + 0x548);
  	const auto lanes = *reinterpret_cast<uint32_t *>(bytes + 0x124);
-@@ -21061,6 +21665,15 @@
+@@ -21061,6 +21945,15 @@
  	if (write) {
  		if (pllMask) {
  			before = *reg;
@@ -1056,9 +1401,9 @@ diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
  		}
  		*reg = value;
 diff --git a/WhateverXe/kern_xe.hpp b/WhateverXe/kern_xe.hpp
---- a/WhateverXe/kern_xe.hpp	2026-11-25 18:18:18
-+++ b/WhateverXe/kern_xe.hpp	2026-11-25 17:13:30
-@@ -602,8 +602,12 @@
+--- a/WhateverXe/kern_xe.hpp	2026-11-25 20:16:14
++++ b/WhateverXe/kern_xe.hpp	2026-11-25 19:54:28
+@@ -602,8 +602,21 @@
   static bool tglLoadHDMIWiring(IOService *provider);
   static bool adlsPrepareBoot(IOService *provider);
   bool adlsBootConsumersFailed {false};
@@ -1068,6 +1413,15 @@ diff --git a/WhateverXe/kern_xe.hpp b/WhateverXe/kern_xe.hpp
 + struct SV1HDMI2IO;
 + static bool tglSV1HDMI2Clocks(void *,void *,void *,uint32_t *,bool);
 + static uint32_t tglSV1HDMI2Signal(void *);
++ static bool tglSV1HDMI2Drain(void *,bool);
++ static bool tglSV1HDMI2FinishShutdown(void *);
++ static bool tglSV1HDMI2EngineRelease(void *);
++ static bool tglSV1HDMI2PeerGate(void *,unsigned long,uint32_t);
++ bool processTGLSV1HDMIShutdown(KernelPatcher &,size_t,mach_vm_address_t,size_t);
++ static uint32_t wrapTGLSV1HDMIShutdown(void *,void *);
++ static void wrapTGLSV1HDMIPowerOverride(void *,bool);
++ bool tglSV1HDMIShutdownReady {};
++ mach_vm_address_t orgTGLSV1HDMIShutdown {},orgTGLSV1HDMIPowerOverride {},tglSV1HDMIShutdownPowerCaller {};
 + bool tglHDMIEligible(const uint32_t *config) const;
 + bool tglHDMIDDCEligible(uint32_t pin) const;
  

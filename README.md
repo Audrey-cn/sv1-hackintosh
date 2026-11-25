@@ -26,7 +26,7 @@
 | 存储 | Lexar 500GB NVMe | ✅ TRIM 开启（NVMeFix 与该盘冲突 panic，已禁用） |
 | 启动 | OpenCore + OpenCanopy **GoldenGate** 主题 | ✅ **16s 快速启动**：DDI0 AUX 快速失败补丁消除 630 次内屏幽灵探测（省 15–20s，38s→16s） |
 | 电源 | Display Sleep 稳态 | ✅ 熄屏 100% 秒亮、零崩溃、不断网；**Phase 1 硬件 S3 实机定性**：固件 S0ix-only（`FACP` Bit 21=1、DSDT 无 `_S3`），外挂 SSDT-S3 可进 S3 但唤醒报 `Sleep Wake failure in EFI 0x1f`，结论=固件/EC 不支持可靠 S3 |
-| 板载 HDMI | DDI5 / TC3（VBT `0x60d2`，GMBUS pin 11） | ✅ **v1.0 实机点亮**：`1920x1200 @ 59Hz` 纯 RGB 4:4:4 Metal 2；Stage 1（GMBUS pin 11 256B EDID）+ Stage 2（TGL TC3 `PHY=0x16A000 / PLL=0x46038` TMDS）+ 内核 EDID 纯 RGB 清洗 + `install-hdmi-boot-kick.sh` 系统级自动唤醒（开机 25.2s 亮屏，[WhateverXe#219](https://github.com/b00t0x/WhateverXe/issues/219)） |
+| 板载 HDMI | DDI5 / TC3（VBT `0x60d2`，GMBUS pin 11） | ✅ **v1.0.2 实机点亮**：`1920x1200 @ 59Hz` 纯 RGB 4:4:4 Metal 2；Stage 1（GMBUS pin 11 256B EDID）+ Stage 2（TGL TC3 `PHY=0x16A000 / PLL=0x46038` TMDS）+ 内核 EDID 纯 RGB 清洗 + `v1.0.2` 重启/FIA 生命周期排空 + `install-hdmi-boot-kick.sh` 双口自动唤醒（开机 25.2s 亮屏、重启正常；已知边界：插 HDMI 单独点 S5 关机会触发松下 EC 锁死，建议熄屏常驻或重启至 OpenCore 界面短按电源键断电，[WhateverXe#219](https://github.com/b00t0x/WhateverXe/issues/219)） |
 
 已知平台限制（上游固有）：FairPlay/流媒体 DRM 永久无解（与 10 代核显同病）；
 x86 黑苹果天花板 = macOS 26.x（27 起仅 Apple Silicon）。
