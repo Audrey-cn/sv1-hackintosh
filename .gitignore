@@ -1,9 +1,23 @@
-# 固件与大文件不入 git
+# 固件、构建产物、含个人三码/局域网信息的私有文件严禁入公开 git
 evidence/**/*.rom
 evidence/**/*.bin
 evidence/**/*.fd
 evidence/**/*.img
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/20261125/opencore-*.txt
+evidence/20261125/sv1-full-health-audit.txt
+evidence/20261125/sv1-coldboot-working.txt
+evidence/20261125/sv1-warmreboot-test.txt
+efi/v0.6-typec-working/
+efi/v0.7-full-bt-audio/
+efi/v0.8-dklpll-fixed/
+efi/v0.9-native-wifi-fastboot/
 efi/**/*.efi
 efi/**/*.aml
+efi/**/*.kext/
+scripts/sv1-firstboot-setup.sh
+scripts/sv1-net-setup.sh
+scripts/rebuild-installer-usb.sh
 .DS_Store
 build/
