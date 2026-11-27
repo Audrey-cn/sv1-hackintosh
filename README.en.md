@@ -96,3 +96,13 @@ Known platform limits (inherent upstream): FairPlay / streaming DRM is permanent
 - SSDT/ACPI-level adaptation is normal community gray-area work; **FairPlay-style
   trust-chain circumvention is off-limits**.
 - Always back up the EFI before changing it (`efi-sync.sh` auto-backs-up to `OC-BACKUP-<date>`).
+
+---
+
+## 🤝 Open Collaboration — Fork, Issues & PRs Welcome
+
+This engineering repo openly welcomes **Forks, Issues, and Pull Requests** from fellow Hackintosh and Panasonic Let's Note tinkerers! Whether you own a CF-SV1, another 11th-Gen Tiger Lake laptop, or are hacking on WhateverXe / AMI BIOS IFR:
+
+- **Fork & build on it** — reuse scripts, patches, and EFI templates freely (just remember to generate your own SMBIOS).
+- **Open an [Issue](https://github.com/Audrey-cn/sv1-hackintosh/issues)** — hardware logs, BIOS version diffs, and real-machine test reports are always appreciated.
+- **Submit a [Pull Request](https://github.com/Audrey-cn/sv1-hackintosh/pulls)** — patch refinements, script fixes, and measured evidence additions are all welcome.

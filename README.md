@@ -92,3 +92,13 @@ x86 黑苹果天花板 = macOS 26.x（27 起仅 Apple Silicon）。
 - 证据分级：**实测 > 上游文档 > 社区口述**；推测一律标注"假设·未验证"。
 - SSDT/ACPI 层适配属社区常规灰线；**FairPlay 类信任链破解不碰**。
 - 变更 EFI 前先备份（`efi-sync.sh` 自动备份到 `OC-BACKUP-<日期>`）。
+
+---
+
+## 🤝 开放协作：欢迎 Fork、提 Issue 与 PR
+
+本工程仓鼓励所有黑苹果与松下 Let's Note 折腾同好 **Fork 复用、提 Issue 交流或提交 Pull Request**！无论你是同型号 CF-SV1 机主、相近 11 代 Tiger Lake 机型玩家，还是 WhateverXe / BIOS IFR 研究者，都非常欢迎：
+
+- **欢迎 Fork** —— 自由复用脚本、补丁与 EFI 模板（别忘了重新生成你自己的 SMBIOS）。
+- **欢迎提 [Issue](https://github.com/Audrey-cn/sv1-hackintosh/issues)** —— 欢迎分享你的实机日志、BIOS 版本差异、硬件取证或踩坑记录。
+- **欢迎提 [PR](https://github.com/Audrey-cn/sv1-hackintosh/pulls)** —— 补丁优化、脚本改进与实测证据补充统统欢迎！
