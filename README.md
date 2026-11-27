@@ -1,4 +1,22 @@
-# SV1 Hackintosh · Tiger Lake + macOS 26 Tahoe + WhateverXe 工程展示与工具箱
+<div align="center">
+
+# 🍎 SV1 Hackintosh · Tiger Lake × macOS 26 Tahoe
+
+**松下 CF-SV1 主板改小主机（i5-1135G7 / Iris Xe 80EU）× WhateverXe 工程展示与可复用工具箱**
+
+`macOS Tahoe 26.7.3` · `OpenCore 1.0.8` · `WhateverXe 0.8.5` · `Metal 2 双口 1920×1200@59Hz` · `v1.0.2`
+
+<p><strong>简体中文</strong> | <a href="README.en.md"><strong>English</strong></a></p>
+<p>
+  <a href="#硬件与验证状态实测">硬件验证矩阵</a> ·
+  <a href="#可复用工具">可复用工具箱</a> ·
+  <a href="#使用-efiv10-template兼容-v09-template">EFI v1.0 模板</a> ·
+  <a href="#上游贡献草稿docsupstream">上游贡献</a>
+</p>
+
+</div>
+
+---
 
 松下 CF-SV1 主板改小主机（**i5-1135G7 / Iris Xe G7 80EU `8086:9a49` / 16G LPDDR4X-4267**）
 的黑苹果工程仓。不是"装上系统"的教程仓，而是一份 **Tiger Lake 核显跑 macOS 26 Tahoe**
@@ -9,8 +27,6 @@
 - 成果：**Type-C + 板载原生 HDMI 双口 `1920×1200@59Hz` 纯 RGB 4:4:4 Metal 2 满血亮屏**、原生 Wi-Fi/蓝牙/声卡全通、
   16 秒（Type-C）/ 25.2 秒（HDMI）快速自动启动、Display Sleep 稳态 + Phase 1 硬件 S3 实测定性，
   并向 [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe) 上游提交实测补丁与硬件档案（[#217](https://github.com/b00t0x/WhateverXe/issues/217) / [#218](https://github.com/b00t0x/WhateverXe/issues/218) / [#219](https://github.com/b00t0x/WhateverXe/issues/219)）。
-
-> 英文版：[README.en.md](README.en.md)
 
 ## 硬件与验证状态（实测）
 

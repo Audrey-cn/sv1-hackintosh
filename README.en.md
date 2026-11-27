@@ -1,4 +1,22 @@
-# SV1 Hackintosh · Tiger Lake + macOS 26 Tahoe + WhateverXe Engineering Showcase & Toolkit
+<div align="center">
+
+# 🍎 SV1 Hackintosh · Tiger Lake × macOS 26 Tahoe
+
+**Panasonic CF-SV1 (i5-1135G7 / Iris Xe 80EU) × WhateverXe Engineering Showcase &amp; Reusable Toolkit**
+
+`macOS Tahoe 26.7.3` · `OpenCore 1.0.8` · `WhateverXe 0.8.5` · `Metal 2 Dual-Port Type-C + HDMI` · `v1.0.2`
+
+<p><a href="README.md"><strong>简体中文</strong></a> | <strong>English</strong></p>
+<p>
+  <a href="#hardware--verified-status-measured-on-real-hardware">Hardware Matrix</a> ·
+  <a href="#reusable-tools">Reusable Tools</a> ·
+  <a href="#using-efiv10-template-v09-template-kept-for-reference">EFI v1.0 Template</a> ·
+  <a href="#upstream-contribution-drafts-docsupstream">Upstream Drafts</a>
+</p>
+
+</div>
+
+---
 
 A Hackintosh engineering repository for a Panasonic CF-SV1 board-mod mini PC
 (**i5-1135G7 / Iris Xe G7 80EU `8086:9a49` / 16 GB LPDDR4X-4267**).
@@ -11,8 +29,6 @@ Tiger Lake integrated graphics, plus a **reusable toolkit**:
   16 s (Type-C) / 25.2 s (HDMI) auto-lit fast boot, Display Sleep steady state + real-hardware Phase 1 S3 verdict —
   and upstream patches & hardware dossiers submitted to [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe)
   ([#217](https://github.com/b00t0x/WhateverXe/issues/217) / [#218](https://github.com/b00t0x/WhateverXe/issues/218) / [#219](https://github.com/b00t0x/WhateverXe/issues/219)).
-
-> Chinese version: [README.md](README.md)
 
 ## Hardware & verified status (measured on real hardware)
 
