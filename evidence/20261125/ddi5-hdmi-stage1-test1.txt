@@ -1,0 +1,77 @@
+=== Uptime ===
+ 0:56  up 44 secs, 1 user, load averages: 126.74 29.15 10.48
+=== SV1DDI5HDMIState & DDI0 & TGLWEGPort5 ===
+      "TGLWEGPort5ProbeMode" = 0
+      "SV1DDI0FastFailCount" = 630
+      "TGLWEGPort5LastModeSet" = <000000000000000000000000>
+      "TGLWEGPort5Config" = <050000000b00000001000000010000000004000001020000>
+      "TGLHDMIWiringApplied" = 0
+      "TGLWEGPort5HPD" = 1
+      "TGLWEGPort5HPDInputs" = <0000000400000100>
+      "TGLWEGPort5CurrentMode" = 0
+      "SV1DDI5HDMIState" = "routeActive=0 rangePatched=1 fiaAdmitted=0 gmbusCalls=0 edidReads=0 lastStatus=0xe00002d8"
+      "TGLTCNativeBinding5" = <670100000500000007000000000000000000000000000000>
+      "TGLWEGPort5ProbeState" = <020000000000000002000000>
+      "TGLWEGPort5DPPower" = <01000000bc0200e00000000010450600>
+      "TGLWEGPort5LastNonzeroModeSet" = <04000000d80200e000000000>
+      "TGLHDMIWiring" = <690100000000000001000000000000000000000000000000000000000300000001000000>
+=== SPDisplaysDataType ===
+Graphics/Displays:
+
+    Intel Iris Xe Graphics:
+
+      Chipset Model: Intel Iris Xe Graphics
+      Type: GPU
+      Bus: Built-In
+      VRAM (Dynamic, Max): 1536 MB
+      Vendor: Intel
+      Device ID: 0x9a49
+      Revision ID: 0x0001
+      Metal Support: Metal 2
+
+=== IGFB / DDI5 / GMBUS / HDMI log (last 3m) ===
+2026-11-25 00:56:30.732 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.737 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.741 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.770 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.774 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.778 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.782 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.787 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.791 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:30.795 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.417 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.421 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.426 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.430 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.434 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.438 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:31.443 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.273 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.277 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.282 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.286 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.290 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.294 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:37.299 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.794 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.798 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.802 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.806 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.811 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.815 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:48.819 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:49.995 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:49.999 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.003 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.007 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.012 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.016 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.020 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.781 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.785 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.790 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.794 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.798 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.802 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 00:56:50.807 Df kernel[0:71e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f

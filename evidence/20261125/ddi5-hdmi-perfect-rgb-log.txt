@@ -1,0 +1,57 @@
+=== Uptime & Diagnostics ===
+ 2:01  up 3 mins, 1 user, load averages: 18.33 26.53 13.01
+      "SV1DDI5HDMIRegs" = <00000000000203b01000800100100000240000c000000080>
+      "SV1DDI0FastFailCount" = 630
+      "SV1DDI5HDMIStage2" = "enables=1 disables=0 signals=1 lightUps=1 lastRateKHz=154000 lastStatus=0x00000000"
+      "SV1DDI5HDMIState" = "routeActive=1 rangePatched=1 fiaAdmitted=1 gmbusCalls=29 edidReads=15 lastStatus=0xe00002ed"
+=== IGFB boot timeline (last 4m) ===
+2026-11-25 01:58:14.977 Df kernel[0:340] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: Flip called without enabling VBL
+2026-11-25 01:58:15.685 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.689 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.694 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.698 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.702 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.706 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.711 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.753 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.758 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.762 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.766 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.770 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.774 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.779 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.794 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.798 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.802 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.806 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.811 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.815 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.819 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.869 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.873 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.878 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.882 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.886 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.891 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.895 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.936 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.941 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.945 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.949 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.953 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.957 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:15.962 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][AUX      ] ddi = 5 Time out: 0x5d40023f
+2026-11-25 01:58:16.683 Df kernel[0:71a] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: Path has not been assigned
+2026-11-25 01:58:24.724 Df kernel[0:679] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][HDCP     ] kHDCP1_DPCD_AN write failed
+2026-11-25 01:58:24.724 Df kernel[0:679] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][HDCP     ] WriteAnAksv failed
+2026-11-25 01:59:55.399 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Wake --> Doze
+2026-11-25 01:59:55.451 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-25 01:59:56.965 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Doze --> Wake
+2026-11-25 01:59:57.020 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: fActiveNumberOfLanes = 0, linkSymbolClock = 0. One of them is 0 for FB1 - will lead to DivideByZero panic. PixelClock = 154000000
+2026-11-25 01:59:57.020 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Complete modeset
+2026-11-25 01:59:57.088 Df kernel[0:69f] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-25 01:59:57.166 Df kernel[0:340] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: fActiveNumberOfLanes = 0, linkSymbolClock = 0. One of them is 0 for FB1 - will lead to DivideByZero panic. PixelClock = 154000000
+2026-11-25 01:59:57.166 Df kernel[0:340] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Partial modeset by updating plane
+2026-11-25 01:59:57.462 Df kernel[0:340] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: Flip called without enabling VBL
+2026-11-25 02:00:07.626 Df kernel[0:679] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][HDCP     ] kHDCP1_DPCD_AN write failed
+2026-11-25 02:00:07.626 Df kernel[0:679] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][HDCP     ] WriteAnAksv failed

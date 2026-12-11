@@ -1,0 +1,100 @@
+=== IGFB / WhateverXe / Display log during S3 sleep & wake ===
+Timestamp               Ty Process[PID:TID]
+2026-11-24 21:39:32.334 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Wake --> Doze
+2026-11-24 21:39:32.388 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-24 21:40:03.505 Df kernel[0:1846] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:03.508 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: power state transition Wake --> Sleep
+2026-11-24 21:40:03.508 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:03.509 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: Power state transition completed
+2026-11-24 21:40:03.511 Df kernel[0:853] (AppleAHCIPort) [AHCI][PRT][00170010] setPowerState::2965:Finished power state transition to off.
+2026-11-24 21:40:03.518 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Doze --> Sleep
+2026-11-24 21:40:03.518 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:03.519 Df kernel[0:1848] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:03.520 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-24 21:40:03.520 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: power state transition Wake --> Sleep
+2026-11-24 21:40:03.521 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:03.946 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: Power state transition completed
+2026-11-24 21:40:33.055 Df kernel[0:18a2] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:34.222 Df kernel[0:188c] (AppleAHCIPort) [AHCI][PRT][00170010] ThreadEntry::3179:Finished power state transition to on.
+2026-11-24 21:40:34.223 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: power state transition Sleep --> Doze
+2026-11-24 21:40:34.223 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Update PCH clock programming for final ICL hardware
+2026-11-24 21:40:34.225 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Remove validate argument when software DC6 support is removed
+2026-11-24 21:40:34.225 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][DISPLAY  ] BRINGUP: Check if the below WA is applicable for TGL
+2026-11-24 21:40:34.226 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:34.373 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] GT4?
+2026-11-24 21:40:34.374 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Do we need to update video freq request?
+2026-11-24 21:40:34.408 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.408 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.408 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.408 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.408 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.409 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.409 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.409 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.409 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.410 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.410 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.410 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.410 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.410 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.411 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.411 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.411 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.411 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.412 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.412 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][PORT     ] Unsupported DDI
+2026-11-24 21:40:34.416 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Remove when radar:48496555 is fixed
+2026-11-24 21:40:34.437 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:34.437 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.437 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.437 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: Power state transition completed
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Sleep --> Doze
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: power state transition Sleep --> Doze
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB2: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.438 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB2: setAttribute called when FB is in a sleep state - attribute: ' dgs'
+2026-11-24 21:40:34.469 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB2: getAttribute called when FB is in a sleep state - attribute: 'mirr'
+2026-11-24 21:40:34.484 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: Power state transition completed
+2026-11-24 21:40:34.484 Df kernel[0:103] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] TBD: Do we still need any of this? Media kernel load is not used anymore
+2026-11-24 21:40:39.933 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: power state transition Doze --> Wake
+2026-11-24 21:40:39.933 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB0: Power state transition completed
+2026-11-24 21:40:39.933 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: power state transition Doze --> Wake
+2026-11-24 21:40:39.933 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Display removed in lower power state
+2026-11-24 21:40:39.934 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB1: Power state transition completed
+2026-11-24 21:40:39.934 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: power state transition Doze --> Wake
+2026-11-24 21:40:39.934 Df kernel[0:631] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][POWER    ] FB2: Power state transition completed
+2026-11-24 21:40:39.989 Df kernel[0:337] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:39.989 Df kernel[0:337] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:39.994 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:39.998 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.000 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.042 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.117 Df kernel[0:19aa] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.125 Df kernel[0:19b3] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.133 Df kernel[0:19b3] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.141 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.167 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.175 Df kernel[0:19aa] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.267 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.267 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.267 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.267 Df kernel[0:197e] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1 is not enabled
+2026-11-24 21:40:40.268 Df kernel[0:337] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Connection status change: Connected --> Disconnected alt mode
+=== SPDisplaysDataType ===
+Graphics/Displays:
+
+    Intel Iris Xe Graphics:
+
+      Chipset Model: Intel Iris Xe Graphics
+      Type: GPU
+      Bus: Built-In
+      VRAM (Dynamic, Max): 1536 MB
+      Vendor: Intel
+      Device ID: 0x9a49
+      Revision ID: 0x0001
+      Metal Support: Metal 2
+

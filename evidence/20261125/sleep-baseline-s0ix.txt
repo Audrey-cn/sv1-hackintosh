@@ -1,0 +1,62 @@
+=== PMSET LOG (Sleep/Wake) ===
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context164.preventuseridledisplaysleep" 00:08:40  id:0x0x5000080d5 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context164.preventuseridlesleep" 00:08:40  id:0x0x1000080d4 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context165.preventuseridledisplaysleep" 00:08:40  id:0x0x5000080d7 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context165.preventuseridlesleep" 00:08:40  id:0x0x1000080d6 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context204.preventuseridledisplaysleep" 00:08:17  id:0x0x500008178 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:07 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context204.preventuseridlesleep" 00:08:17  id:0x0x100008177 [System: PrevIdle DeclUser kDisp]          
+2026-11-24 21:20:12 -0800 Assertions          	PID 254(nsurlsessiond) Created SystemIsActive "NSURLSessionTask FB904FBC-DA65-48F3-9FEB-2D7885D40063" 00:00:00  id:0x0xc000082ba [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:12 -0800 Assertions          	PID 254(nsurlsessiond) Created SystemIsActive "NSURLSessionTask D7276DB6-EB8F-4F50-BABF-913861821BF1" 00:00:00  id:0x0xc000082bb [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:17 -0800 Assertions          	PID 254(nsurlsessiond) Released SystemIsActive "NSURLSessionTask FB904FBC-DA65-48F3-9FEB-2D7885D40063" 00:00:04  id:0x0xc000082ba [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:17 -0800 Assertions          	PID 254(nsurlsessiond) Created SystemIsActive "NSURLSessionTask FB904FBC-DA65-48F3-9FEB-2D7885D40063" 00:00:00  id:0x0xc000082e4 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2026-11-24 21:20:27 -0800 Assertions          	PID 254(nsurlsessiond) Released SystemIsActive "NSURLSessionTask D7276DB6-EB8F-4F50-BABF-913861821BF1" 00:00:15  id:0x0xc000082bb [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2026-11-24 21:20:29 -0800 Assertions          	PID 1057(studentd) Created NetworkClientActive "studentd:1057:CRKNetworkPowerAssertion:0x7fe223570390" 00:00:00  id:0x0x1100008325 [System: PrevIdle DeclUser BGTask SysAct NetAcc kCPU kDisp]          
+2026-11-24 21:20:34 -0800 Assertions          	PID 1057(studentd) Released NetworkClientActive "studentd:1057:CRKNetworkPowerAssertion:0x7fe223570390" 00:00:05  id:0x0x1100008325 [System: PrevIdle DeclUser BGTask SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context167.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080da [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context167.preventuseridlesleep" 00:09:14  id:0x0x1000080d9 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context168.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080dc [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context168.preventuseridlesleep" 00:09:14  id:0x0x1000080db [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context169.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080de [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context169.preventuseridlesleep" 00:09:14  id:0x0x1000080dd [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context170.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080e0 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context170.preventuseridlesleep" 00:09:14  id:0x0x1000080df [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context171.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080e2 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context171.preventuseridlesleep" 00:09:14  id:0x0x1000080e1 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context172.preventuseridledisplaysleep" 00:09:14  id:0x0x5000080e4 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context172.preventuseridlesleep" 00:09:14  id:0x0x1000080e3 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context193.preventuseridledisplaysleep" 00:08:53  id:0x0x500008162 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:20:43 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context193.preventuseridlesleep" 00:08:53  id:0x0x100008161 [System: PrevIdle DeclUser SysAct kDisp]          
+2026-11-24 21:21:32 -0800 Notification        	Display is turned off                                                      	          
+2026-11-24 21:21:32 -0800 Assertions          	Kernel Idle sleep preventers: -None-          
+2026-11-24 21:21:32 -0800 Assertions          	PID 0(kernel_task) Released Idle Sleep Preventer "IODisplayWrangler"  id:0x0x0 [System: DeclUser kDisp]          
+2026-11-24 21:21:45 -0800 Assertions          	Kernel Idle sleep preventers: IODisplayWrangler          
+2026-11-24 21:21:45 -0800 Notification        	Display is turned on                                                       	          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context207.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081df [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context207.preventuseridlesleep" 00:06:04  id:0x0x1000081de [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context208.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081e1 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context208.preventuseridlesleep" 00:06:04  id:0x0x1000081e0 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context209.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081e3 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context209.preventuseridlesleep" 00:06:04  id:0x0x1000081e2 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context210.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081e5 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context210.preventuseridlesleep" 00:06:04  id:0x0x1000081e4 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context211.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081e7 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context211.preventuseridlesleep" 00:06:04  id:0x0x1000081e6 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context212.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081e9 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context212.preventuseridlesleep" 00:06:04  id:0x0x1000081e8 [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleDisplaySleep "com.apple.audio.context213.preventuseridledisplaysleep" 00:06:04  id:0x0x5000081eb [System: DeclUser kDisp]          
+2026-11-24 21:23:08 -0800 Assertions          	PID 200(coreaudiod) Released PreventUserIdleSystemSleep "com.apple.audio.context213.preventuseridlesleep" 00:06:04  id:0x0x1000081ea [System: DeclUser kDisp]          
+Sleep/Wakes since boot at 2026-11-24 21:10:38 -0800 :0   Dark Wake Count in this sleep cycle:0
+2026-11-24 21:23:49 -0800 Notification        	Display is turned off                                                      	          
+2026-11-24 21:23:49 -0800 Assertions          	Kernel Idle sleep preventers: -None-          
+2026-11-24 21:23:49 -0800 Assertions          	PID 0(kernel_task) Released Idle Sleep Preventer "IODisplayWrangler"  id:0x0x0 [System: DeclUser kDisp]          
+2026-11-24 21:23:49 -0800 Assertions          	PID 110(powerd) Created InternalPreventSleep "com.apple.powermanagement.darkwakelinger" 00:00:00  id:0x0xd0000835e [System: DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-24 21:23:50 -0800 Assertions          	Summary- [System: PrevIdle DeclUser SRPrevSleep kCPU kDisp] Using AC          
+2026-11-24 21:24:06 -0800 Assertions          	PID 110(powerd) TimedOut InternalPreventSleep "com.apple.powermanagement.darkwakelinger" 00:00:17  id:0x0xd0000835e [System: DeclUser SRPrevSleep kCPU kDisp]          
+2026-11-24 21:24:40 -0800 Assertions          	Kernel Idle sleep preventers: IODisplayWrangler          
+2026-11-24 21:24:40 -0800 Notification        	Display is turned on                                                       	          
+2026-11-24 21:24:41 -0800 Kernel Client Acks  	Delays to Sleep notifications: [AppleIntelFramebuffer driver is slow(msg: SetState to 1)(324 ms)] [wifip2pd timed out(30000 ms)]           
+   PreventUserIdleDisplaySleep    0
+   PreventSystemSleep             0
+   PreventUserIdleSystemSleep     0
+Idle sleep preventers: IODisplayWrangler
+=== KERNEL SLEEP LOG (last 3m) ===

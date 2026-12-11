@@ -1,0 +1,20 @@
+18:56  up 2 mins, 1 user, load averages: 53.22 28.48 11.77
+could not create image from display
+ls: /tmp/sv1-screen.png: No such file or directory
+=== DISPLAYS ===
+      Chipset Model: Intel Iris Xe Graphics
+      VRAM (Dynamic, Max): 1536 MB
+      Metal Support: Metal 2
+          Resolution: 1920 x 1200 (WUXGA - Widescreen Ultra eXtended Graphics Array)
+          UI Looks like: 1920 x 1200 @ 59.00Hz
+          Framebuffer Depth: 30-Bit Color (ARGB2101010)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+=== TGL TILE / CCS / SCAN / FB1 ===
+      "TGLCCSAlignmentLive" = <7f000000758700000000000000000000>
+      "TGLCCSAlignmentReady" = Yes
+      "TGLTileXCopyRouted" = Yes
+      "TGLWEGFB1State" = <0101000000000000000000000000000001000000010000000100000001000000>
+      "TGLCCSPageReservationReady" = Yes
+      "TGLCCSFastClearZeroReady" = Yes

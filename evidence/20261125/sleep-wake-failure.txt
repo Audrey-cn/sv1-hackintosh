@@ -1,0 +1,111 @@
+Sleep Wake failure in EFI
+
+Failure code:: 0x00000000 0x0000001f
+
+Please IGNORE the below stackshot
+
+================================================================
+Date/Time:        2026-11-24 22:08:41.813 -0800
+OS Version:       ??? ??? (Build 25G342)
+Architecture:     x86_64
+Report Version:   72
+Incident Identifier: EE47DFA4-74A5-4FAE-87E9-E374020EE8A4
+
+Data Source:      Stackshots
+Shared Cache:     5A3DA575-F02E-33DC-9B14-F663050011E6 slid base address 0x7ff80b8aa000, slide 0xb8aa000 (System Primary)
+Shared Cache:     5D6926A6-64F3-3F5D-809A-60357C1FDBB6 slid base address 0x7ff800b0c000, slide 0xb0c000 (DriverKit)
+
+Event:            Sleep Wake Failure
+Duration:         <0.001s
+Steps:            1
+
+Boot args:        -v keepsyms=1 debug=0x100 -allow3d -disablegfxfirmware -igfxdvmt -sv1-no-edp -sv1-s3-hpd
+
+Time Awake Since Boot: 262s
+
+Models:           UNKNOWN
+
+
+
+Process:          swd [346]
+Shared Cache:     5A3DA575-F02E-33DC-9B14-F663050011E6 slid base address 0x7ff80b8aa000, slide 0xb8aa000 (System Primary)
+Architecture:     x86_64
+Memory Limit:     15MB
+Jetsam Priority:  40
+Footprint:        608 KB
+Time Since Fork:  1s
+Num samples:      1 (1)
+Num threads:      1
+
+  Thread 0xa28    1 sample (1)    priority 4 (base 4)
+  <thread QoS background (requested background), jetsam priority 40 (requested 40, assertion 0), process memory limit 15MB, thread darwinbg, process darwinbg, IO tier 2>
+  1  start + 3240 (dyld + 78296) [0x7ff80e3531d8] 1
+    1  ??? [0x10f412e6a] 1
+      1  ??? [0x10f412bfa] 1
+        1  __stack_snapshot_with_config + 10 (libsystem_kernel.dylib + 47682) [0x7ff80e6ffa42] 1
+         *1  ??? [0xffffff80002ebdb6] 1
+           *1  ??? [0xffffff8000a110a9] 1
+             *1  ??? [0xffffff80008e893f] 1
+               *1  ??? [0xffffff8000314dee] 1
+                 *1  ??? [0xffffff8000313d40] 1
+                   *1  ??? [0xffffff8000359437] (running) 1
+
+  Binary Images:
+        0x7ff80e340000 -     0x7ff80e3ec84f  dyld (1387.2)                                <22CC4F6A-197F-37C2-BBFD-3B5E8229E756>  /usr/lib/dyld
+        0x7ff80e6f4000 -     0x7ff80e7325cf  libsystem_kernel.dylib (12377.161.15.701.48) <A6D8C216-4F74-3793-BD68-0156D505DE47>  /usr/lib/system/libsystem_kernel.dylib
+=========================================
+Sleep Wake failure in EFI
+
+Failure code:: 0x00000000 0x0000001f
+
+Please IGNORE the below stackshot
+
+================================================================
+Date/Time:        2026-11-24 22:50:34.865 -0800
+OS Version:       ??? ??? (Build 25G342)
+Architecture:     x86_64
+Report Version:   72
+Incident Identifier: FFF0E6F4-875F-45A8-B7AA-0E317876C2C7
+
+Data Source:      Stackshots
+Shared Cache:     5A3DA575-F02E-33DC-9B14-F663050011E6 slid base address 0x7ff8136cb000, slide 0x136cb000 (System Primary)
+Shared Cache:     5D6926A6-64F3-3F5D-809A-60357C1FDBB6 slid base address 0x7ff823fc5000, slide 0x23fc5000 (DriverKit)
+
+Event:            Sleep Wake Failure
+Duration:         <0.001s
+Steps:            1
+
+Boot args:        -v keepsyms=1 debug=0x100 -allow3d -disablegfxfirmware -igfxdvmt -sv1-no-edp -sv1-s3-hpd
+
+Time Awake Since Boot: 37s
+
+Models:           UNKNOWN
+
+
+
+Process:          swd [335]
+Shared Cache:     5A3DA575-F02E-33DC-9B14-F663050011E6 slid base address 0x7ff8136cb000, slide 0x136cb000 (System Primary)
+Architecture:     x86_64
+Memory Limit:     15MB
+Jetsam Priority:  40
+Footprint:        600 KB
+Time Since Fork:  1s
+Num samples:      1 (1)
+Num threads:      1
+
+  Thread 0x902    1 sample (1)    priority 2 (base 4)
+  <thread QoS background (requested background), jetsam priority 40 (requested 40, assertion 0), process memory limit 15MB, thread darwinbg, process darwinbg, IO tier 2>
+  1  start + 3240 (dyld + 78296) [0x7ff8161741d8] 1
+    1  ??? [0x103f39e6a] 1
+      1  ??? [0x103f39bfa] 1
+        1  __stack_snapshot_with_config + 10 (libsystem_kernel.dylib + 47682) [0x7ff816520a42] 1
+         *1  ??? [0xffffff80002ebdb6] 1
+           *1  ??? [0xffffff8000a110a9] 1
+             *1  ??? [0xffffff80008e893f] 1
+               *1  ??? [0xffffff8000314dee] 1
+                 *1  ??? [0xffffff8000313d40] 1
+                   *1  ??? [0xffffff8000359437] (running) 1
+
+  Binary Images:
+        0x7ff816161000 -     0x7ff81620d84f  dyld (1387.2)                                <22CC4F6A-197F-37C2-BBFD-3B5E8229E756>  /usr/lib/dyld
+        0x7ff816515000 -     0x7ff8165535cf  libsystem_kernel.dylib (12377.161.15.701.48) <A6D8C216-4F74-3793-BD68-0156D505DE47>  /usr/lib/system/libsystem_kernel.dylib

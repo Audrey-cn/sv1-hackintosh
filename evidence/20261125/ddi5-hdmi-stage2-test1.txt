@@ -1,0 +1,24 @@
+=== Uptime ===
+ 1:45  up 4 mins, 0 users, load averages: 1.89 2.53 1.28
+=== Stage 1 & Stage 2 Diagnostics ===
+      "SV1DDI5HDMIStage2" = "enables=0 disables=0 signals=0 lightUps=0 lastRateKHz=0 lastStatus=0x00000000"
+      "TGLWEGPort5Config" = <050000000b00000002000000010000000008000002020000>
+      "SV1DDI5HDMIState" = "routeActive=1 rangePatched=1 fiaAdmitted=1 gmbusCalls=0 edidReads=0 lastStatus=0x00000000"
+      "TGLWEGPort5LastModeSet" = <040000000000000004000000>
+      "TGLWEGPort5LastNonzeroModeSet" = <040000000000000004000000>
+      "TGLWEGPort5HPDInputs" = <0000000400000000>
+      "TGLWEGPort5HPD" = 1
+      "TGLTCNativeBinding5" = <670100000500000007000000000000000400000000000000>
+      "TGLWEGPort5CurrentMode" = 0
+=== IODisplayConnect ===
+=== IGFB log (last 2m) ===
+Timestamp               Ty Process[PID:TID]
+2026-11-25 01:44:00.359 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Remove when radar:48496555 is fixed
+2026-11-25 01:44:00.361 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Adding a 100ms delay. Remove it once Intel figure out the HW issue causing AUX access timeout.
+2026-11-25 01:44:00.462 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] ddi 5 isHPDLow = 0 emptyDongle = 0 sinkCount = 0 sinkCountChanged = 0
+2026-11-25 01:44:24.536 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] ddi 3 isHPDLow = 1 emptyDongle = 0 sinkCount = 0 sinkCountChanged = 0
+2026-11-25 01:44:29.249 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] ddi 5 isHPDLow = 1 emptyDongle = 0 sinkCount = 0 sinkCountChanged = 0
+2026-11-25 01:44:29.249 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Remove when radar:48496555 is fixed
+2026-11-25 01:44:31.894 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Remove when radar:48496555 is fixed
+2026-11-25 01:44:31.896 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] Adding a 100ms delay. Remove it once Intel figure out the HW issue causing AUX access timeout.
+2026-11-25 01:44:31.997 Df kernel[0:70] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] ddi 5 isHPDLow = 0 emptyDongle = 0 sinkCount = 0 sinkCountChanged = 0

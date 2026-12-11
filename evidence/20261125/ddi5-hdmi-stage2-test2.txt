@@ -1,0 +1,54 @@
+=== Uptime ===
+ 1:47  up 24 secs, 0 users, load averages: 16.50 3.75 1.34
+=== Stage 1 & Stage 2 Diagnostics ===
+      "TGLWEGPort5ProbeMode" = 4
+      "SV1DDI0FastFailCount" = 574
+      "TGLWEGPort5LastModeSet" = <040000000000000004000000>
+      "TGLWEGPort5DDCBase" = <00ffffffffffff004a8b0016010101010a230103802215783eee91a3544c99260f5054210800d1c081c0a9c001010101010101010101283c80a070b023403c08250058d71000001e000000fc0048444d490a2020202020202020000000ff0064656d6f7365742d310a203020000000fd00303f545415010a2020202020200125>
+      "SV1DDI5HDMIStage2" = "enables=1 disables=0 signals=1 lightUps=1 lastRateKHz=154000 lastStatus=0x00000000"
+      "TGLWEGPort5Config" = <050000000b00000002000000010000000008000002020000>
+      "TGLWEGPort5HPD" = 1
+      "TGLWEGPort5HPDInputs" = <0000000400000000>
+      "TGLWEGPort5CurrentMode" = 4
+      "SV1DDI5HDMIState" = "routeActive=1 rangePatched=1 fiaAdmitted=1 gmbusCalls=10 edidReads=8 lastStatus=0x00000000"
+      "TGLWEGPort5ProbeState" = <020000000400000002000000>
+      "TGLWEGPort5DDCExtension" = <020335f24a04051013141f01021112e200d5e305c00023097f078301000067030c001000183ce6060501626200681a00000101303fe63c80a070b023403c08250058d71088009e023a801871382d40580f250058d71000009e000000000000000000000000000000000000000000000000000000000000000000000000000007>
+      "TGLWEGPort5LastNonzeroModeSet" = <040000000000000004000000>
+=== SPDisplaysDataType ===
+Graphics/Displays:
+
+    Intel Iris Xe Graphics:
+
+      Chipset Model: Intel Iris Xe Graphics
+      Type: GPU
+      Bus: Built-In
+      VRAM (Dynamic, Max): 1536 MB
+      Vendor: Intel
+      Device ID: 0x9a49
+      Revision ID: 0x0001
+      Metal Support: Metal 2
+      Displays:
+        HDMI:
+          Resolution: 1920 x 1200 (WUXGA - Widescreen Ultra eXtended Graphics Array)
+          UI Looks like: 1920 x 1200 @ 59.00Hz
+          Framebuffer Depth: 30-Bit Color (ARGB2101010)
+          Display Serial Number: demoset-1 0 
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+
+=== IGFB log (last 2m) ===
+Timestamp               Ty Process[PID:TID]
+2026-11-25 01:47:36.095 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: Display path resource allocation failed for single-link
+2026-11-25 01:47:36.095 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: Resources allocation failed
+2026-11-25 01:47:40.487 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] For any format other than 8bpc RGB/yuv 444, we need to calculate symbol clock from pixel rate (this is for HDMI only)
+2026-11-25 01:47:40.487 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: fActiveNumberOfLanes = 0, linkSymbolClock = 0. One of them is 0 for FB1 - will lead to DivideByZero panic. PixelClock = 154000000
+2026-11-25 01:47:40.487 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Complete modeset
+2026-11-25 01:47:40.596 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] For any format other than 8bpc RGB/yuv 444, we need to calculate symbol clock from pixel rate (this is for HDMI only)
+2026-11-25 01:47:40.596 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: fActiveNumberOfLanes = 0, linkSymbolClock = 0. One of them is 0 for FB1 - will lead to DivideByZero panic. PixelClock = 154000000
+2026-11-25 01:47:40.596 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Partial modeset by updating plane
+2026-11-25 01:47:40.816 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][WARN ][BRINGUP  ] For any format other than 8bpc RGB/yuv 444, we need to calculate symbol clock from pixel rate (this is for HDMI only)
+2026-11-25 01:47:40.816 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: fActiveNumberOfLanes = 0, linkSymbolClock = 0. One of them is 0 for FB1 - will lead to DivideByZero panic. PixelClock = 154000000
+2026-11-25 01:47:40.816 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][INFO ][DISPLAY  ] FB1: Partial modeset by updating scaler
+2026-11-25 01:47:41.243 Df kernel[0:347] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB1: Flip called without enabling VBL
+2026-11-25 01:47:44.038 Df kernel[0:6f7] (AppleIntelTGLGraphicsFramebuffer) [IGFB][ERROR][DISPLAY  ] FB0: Path has not been assigned
