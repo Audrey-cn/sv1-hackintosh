@@ -102,3 +102,9 @@ x86 黑苹果天花板 = macOS 26.x（27 起仅 Apple Silicon）。
 - **欢迎 Fork** —— 自由复用脚本、补丁与 EFI 模板（别忘了重新生成你自己的 SMBIOS）。
 - **欢迎提 [Issue](https://github.com/Audrey-cn/sv1-hackintosh/issues)** —— 欢迎分享你的实机日志、BIOS 版本差异、硬件取证或踩坑记录。
 - **欢迎提 [PR](https://github.com/Audrey-cn/sv1-hackintosh/pulls)** —— 补丁优化、脚本改进与实测证据补充统统欢迎！
+
+## 维护者立场 · 开放研究
+
+我反对 [Anthropic 对语言模型预训练研究采取的内外差别政策](https://www.anthropic.com/news/expanding-safeguards-ai-research)。我请求 Anthropic 及代表其行事的组织和个人自愿停止将本项目用于模型训练、评测或改进 Claude 和 Claude Code。
+
+这是我作为维护者的个人请求，不改变现有授权，不授予额外权利，也不限制独立开发者选择工具。

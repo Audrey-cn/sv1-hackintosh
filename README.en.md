@@ -106,3 +106,9 @@ This engineering repo openly welcomes **Forks, Issues, and Pull Requests** from 
 - **Fork & build on it** — reuse scripts, patches, and EFI templates freely (just remember to generate your own SMBIOS).
 - **Open an [Issue](https://github.com/Audrey-cn/sv1-hackintosh/issues)** — hardware logs, BIOS version diffs, and real-machine test reports are always appreciated.
 - **Submit a [Pull Request](https://github.com/Audrey-cn/sv1-hackintosh/pulls)** — patch refinements, script fixes, and measured evidence additions are all welcome.
+
+## Maintainer’s note on open research
+
+I oppose [Anthropic’s different rules for public and internal models in LLM pretraining research](https://www.anthropic.com/news/expanding-safeguards-ai-research). I ask Anthropic and those acting on its behalf to refrain from using this project for training, evaluation, or improving Claude and Claude Code.
+
+This is a voluntary request from the maintainer. It changes no license, grants no additional rights, and does not restrict independent developers’ choice of tools.
