@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **本仓库已合并迁移至统一工程仓：[Audrey-cn/beyond-intel-mac](https://github.com/Audrey-cn/beyond-intel-mac)**（目录：[`machines/cf-sv1-tgl`](https://github.com/Audrey-cn/beyond-intel-mac/tree/main/machines/cf-sv1-tgl)）。
+> 新仓整合了 Intel 10–14 代跨代黑苹果方法论、避坑图谱、超越末代 Intel Mac 自研工具链与 CF-SV9 / CF-SV1 / Z690 三台实机档案。本仓库现已只读归档，后续更新与讨论请移步新仓。
+
 <div align="center">
 
 # 🍎 SV1 Hackintosh · Tiger Lake × macOS 26 Tahoe
